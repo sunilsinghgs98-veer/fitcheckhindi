@@ -8,12 +8,12 @@
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
-    header { background: #0d6efd; color: white; padding: 15px 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-    header h2 { font-size: 22px; letter-spacing: 0.5px; }
+    header { background: #0d6efd; color: white; padding: 15px 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h2 { font-size: 22px; }
     .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
-    nav { margin-top: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    nav a { color: #e0ecff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 8px; border-radius: 5px; }
-    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.2); }
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,0.12); }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.28); }
     .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
     .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
     h1 { text-align: center; color: #0d6efd; font-size: 24px; margin-bottom: 5px; }
@@ -40,17 +40,12 @@
   <h2>FitCheckHindi</h2>
   <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
   <nav>
-    <a href="index.html" id="navBmi">BMI कैलकुलेटर</a>
-    <a href="water.html" class="active" id="navWater">पानी कैलकुलेटर</a>
-    <a href="calorie.html" id="navCal">कैलोरी कैलकुलेटर</a>
-<nav>
-  <a href="index.html" class="active" id="navBmi">BMI कैलकुलेटर</a>
-  <a href="water.html" id="navWater">पानी कैलकुलेटर</a>
-  <a href="calorie.html" id="navCal">कैलोरी कैलकुलेटर</a>
-  <a href="pregnancy.html">प्रेग्नेंसी डेट</a>
-  <a href="sugar-bp.html">शुगर और BP</a>
-  <a href="ovulation.html">ओव्यूलेशन टूल</a>
-</nav>
+    <a href="index.html" id="navBmi">BMI टूल</a>
+    <a href="water.html" class="active" id="navWater">पानी टूल</a>
+    <a href="calorie.html" id="navCal">कैलोरी टूल</a>
+    <a href="pregnancy.html" id="navPreg">प्रेग्नेंसी डेट</a>
+    <a href="sugar-bp.html" id="navSugar">शुगर और BP</a>
+    <a href="ovulation.html" id="navOvu">ओव्यूलेशन टूल</a>
   </nav>
 </header>
 
@@ -131,12 +126,14 @@ let currentLang = "hi";
 function switchLanguage() {
   currentLang = currentLang === "hi" ? "en" : "hi";
   const isHi = currentLang === "hi";
-  
   document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
-  document.getElementById("navBmi").textContent = isHi ? "BMI कैलकुलेटर" : "BMI Calculator";
-  document.getElementById("navWater").textContent = isHi ? "पानी कैलकुलेटर" : "Water Calculator";
-  document.getElementById("navCal").textContent = isHi ? "कैलोरी कैलकुलेटर" : "Calorie Calculator";
-  
+  document.getElementById("navBmi").textContent = isHi ? "BMI टूल" : "BMI Tool";
+  document.getElementById("navWater").textContent = isHi ? "पानी टूल" : "Water Tool";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी टूल" : "Calorie Tool";
+  document.getElementById("navPreg").textContent = isHi ? "प्रेग्नेंसी डेट" : "Due Date";
+  document.getElementById("navSugar").textContent = isHi ? "शुगर और BP" : "Sugar & BP";
+  document.getElementById("navOvu").textContent = isHi ? "ओव्यूलेशन टूल" : "Ovulation";
+
   document.getElementById("mainTitle").textContent = isHi ? "डेली वॉटर इनटेक कैलकुलेटर" : "Daily Water Intake Calculator";
   document.getElementById("subTitle").textContent = isHi ? "जानें कि आपके शरीर को रोज़ाना कितने लीटर पानी की जरूरत है" : "Find out how many liters of water your body needs every day";
   document.getElementById("lblWeight").textContent = isHi ? "आपका वजन (किलो):" : "Your Weight (in kg):";
@@ -148,7 +145,7 @@ function switchLanguage() {
   document.getElementById("optWNormal").textContent = isHi ? "सामान्य मौसम" : "Normal Weather";
   document.getElementById("optWHot").textContent = isHi ? "ज्यादा गर्मी / पसीना" : "Hot / Humid Weather";
   document.getElementById("btnCalc").textContent = isHi ? "पानी की मात्रा जांचें" : "Calculate Water Intake";
-  
+
   document.getElementById("guideHi").style.display = isHi ? "block" : "none";
   document.getElementById("guideEn").style.display = isHi ? "none" : "block";
   document.getElementById("disclaimerText").innerHTML = isHi 
