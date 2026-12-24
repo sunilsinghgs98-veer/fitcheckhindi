@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitCheckHindi - मुफ्त Daily Calorie कैलकुलेटर (Hindi & English)। वजन घटाने या बढ़ाने के लिए रोज़ाना की कैलोरी जानें।">
+  <title>FitCheckHindi - Daily Calorie Calculator (Hindi & English)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+    header { background: #0d6efd; color: white; padding: 15px 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h2 { font-size: 22px; letter-spacing: 0.5px; }
+    .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 8px; border-radius: 5px; }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.2); }
+    .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
+    h1 { text-align: center; color: #0d6efd; font-size: 24px; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+    .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 140px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13.5px; color: #333; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
+    button.calc-btn { width: 100%; padding: 14px; background-color: #fd7e14; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; display: none; background-color: #fff3cd; color: #664d03; }
+    .cal-grid { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; text-align: center; }
+    .cal-item { flex: 1; min-width: 120px; background: #ffffff; padding: 12px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    .cal-num { font-size: 22px; font-weight: bold; color: #0d6efd; margin: 4px 0; }
+    .cal-label { font-size: 12.5px; font-weight: 600; color: #555; }
+    .article h3 { color: #0d6efd; margin: 18px 0 8px; font-size: 19px; }
+    .article p, .article ul { margin-bottom: 12px; font-size: 15px; color: #444; }
+    .article ul { margin-left: 20px; }
+    .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; }
+    footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>FitCheckHindi</h2>
+  <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
+  <nav>
+    <a href="index.html" id="navBmi">BMI कैलकुलेटर</a>
+    <a href="water.html" id="navWater">पानी कैलकुलेटर</a>
+    <a href="calorie.html" class="active" id="navCal">कैलोरी कैलकुलेटर</a>
+  </nav>
+</header>
+
+<div class="wrapper">
+  <div class="card">
+    <h1 id="mainTitle">डेली कैलोरी कैलकुलेटर</h1>
+    <p class="subtitle" id="subTitle">वजन घटाने, बढ़ाने या फिट रहने के लिए अपनी रोज़ाना की कैलोरी जानें</p>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblGender" for="gender">लिंग:</label>
+        <select id="gender">
+          <option value="male" id="optMale">पुरुष</option>
+          <option value="female" id="optFemale">महिला</option>
+        </select>
+      </div>
+      <div class="col">
+        <label id="lblAge" for="age">उम्र (साल में):</label>
+        <input type="number" id="age" placeholder="28" min="15" max="100">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblWeight" for="weight">वजन (किलो):</label>
+        <input type="number" id="weight" placeholder="68" step="0.1">
+      </div>
+      <div class="col">
+        <label id="lblHeight" for="height">लंबाई (सेंटीमीटर):</label>
+        <input type="number" id="height" placeholder="170" step="0.1">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblActivity" for="activity">आपकी दिनचर्या:</label>
+        <select id="activity">
+          <option value="1.2" id="optA1">बहुत कम मेहनत (बैठे रहने का काम)</option>
+          <option value="1.375" id="optA2">हल्का व्यायाम (हफ्ते में 1–3 दिन)</option>
+          <option value="1.55" id="optA3">मध्यम व्यायाम (हफ्ते में 3–5 दिन)</option>
+          <option value="1.725" id="optA4">अधिक मेहनत (रोज़ जिम या भारी काम)</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculateCalories()" id="btnCalc">अपनी कैलोरी जांचें</button>
+
+    <div id="resultBox" class="result-box">
+      <div style="text-align:center; font-weight:bold; font-size:16px;" id="resHeader">आपके शरीर की रोज़ाना कैलोरी जरूरत:</div>
+      <div class="cal-grid">
+        <div class="cal-item">
+          <div class="cal-label" id="lblMaintain">वजन बनाए रखने के लिए</div>
+          <div class="cal-num" id="calMaintain">0</div>
+          <div style="font-size:12px;" id="unit1">kcal / दिन</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-label" id="lblLoss">वजन घटाने के लिए</div>
+          <div class="cal-num" style="color:#198754;" id="calLoss">0</div>
+          <div style="font-size:12px;" id="unit2">kcal / दिन</div>
+        </div>
+        <div class="cal-item">
+          <div class="cal-label" id="lblGain">वजन बढ़ाने के लिए</div>
+          <div class="cal-num" style="color:#fd7e14;" id="calGain">0</div>
+          <div style="font-size:12px;" id="unit3">kcal / दिन</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card article">
+    <div id="guideHi">
+      <h3>कैलोरी क्या है और वजन घटाने में कैसे मदद करती है?</h3>
+      <p>हम जो भी खाना खाते हैं, उससे शरीर को ऊर्जा मिलती है जिसे <strong>कैलोरी</strong> में मापा जाता है। अपनी जरूरत से 400–500 कम कैलोरी लेने पर वजन सुरक्षित रूप से कम होता है।</p>
+    </div>
+
+    <div id="guideEn" style="display:none;">
+      <h3>What are Calories and How Do They Affect Weight?</h3>
+      <p><strong>Calories</strong> measure the energy in food. Consuming 400–500 fewer calories than your daily maintenance need helps you lose weight safely.</p>
+    </div>
+  </div>
+
+  <div class="legal-box">
+    <p id="disclaimerText"><strong>अस्वीकरण:</strong> यह कैलकुलेटर सामान्य स्वास्थ्य जानकारी के लिए है। किसी भी डाइट प्लान से पहले डॉक्टर या डाइटिशियन से सलाह लें।</p>
+  </div>
+</div>
+
+<footer id="footerText">&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से</footer>
+
+<script>
+let currentLang = "hi";
+
+function switchLanguage() {
+  currentLang = currentLang === "hi" ? "en" : "hi";
+  const isHi = currentLang === "hi";
+  
+  document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
+  document.getElementById("navBmi").textContent = isHi ? "BMI कैलकुलेटर" : "BMI Calculator";
+  document.getElementById("navWater").textContent = isHi ? "पानी कैलकुलेटर" : "Water Calculator";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी कैलकुलेटर" : "Calorie Calculator";
+  
+  document.getElementById("mainTitle").textContent = isHi ? "डेली कैलोरी कैलकुलेटर" : "Daily Calorie Calculator";
+  document.getElementById("subTitle").textContent = isHi ? "वजन घटाने, बढ़ाने या फिट रहने के लिए अपनी रोज़ाना की कैलोरी जानें" : "Find your daily calorie needs for weight loss, maintenance, or gain";
+  document.getElementById("lblGender").textContent = isHi ? "लिंग:" : "Gender:";
+  document.getElementById("optMale").textContent = isHi ? "पुरुष" : "Male";
+  document.getElementById("optFemale").textContent = isHi ? "महिला" : "Female";
+  document.getElementById("lblAge").textContent = isHi ? "उम्र (साल में):" : "Age (in years):";
+  document.getElementById("lblWeight").textContent = isHi ? "वजन (किलो):" : "Weight (in kg):";
+  document.getElementById("lblHeight").textContent = isHi ? "लंबाई (सेंटीमीटर):" : "Height (in cm):";
+  document.getElementById("lblActivity").textContent = isHi ? "आपकी दिनचर्या:" : "Activity Level:";
+  document.getElementById("optA1").textContent = isHi ? "बहुत कम मेहनत (बैठे रहने का काम)" : "Sedentary (Little or no exercise)";
+  document.getElementById("optA2").textContent = isHi ? "हल्का व्यायाम (हफ्ते में 1–3 दिन)" : "Lightly Active (1–3 days/week)";
+  document.getElementById("optA3").textContent = isHi ? "मध्यम व्यायाम (हफ्ते में 3–5 दिन)" : "Moderately Active (3–5 days/week)";
+  document.getElementById("optA4").textContent = isHi ? "अधिक मेहनत (रोज़ जिम या भारी काम)" : "Very Active (Daily exercise/heavy work)";
+  document.getElementById("btnCalc").textContent = isHi ? "अपनी कैलोरी जांचें" : "Calculate Calories";
+  
+  document.getElementById("resHeader").textContent = isHi ? "आपके शरीर की रोज़ाना कैलोरी जरूरत:" : "Your Daily Calorie Requirements:";
+  document.getElementById("lblMaintain").textContent = isHi ? "वजन बनाए रखने के लिए" : "Maintain Weight";
+  document.getElementById("lblLoss").textContent = isHi ? "वजन घटाने के लिए" : "Weight Loss";
+  document.getElementById("lblGain").textContent = isHi ? "वजन बढ़ाने के लिए" : "Weight Gain";
+  document.getElementById("unit1").textContent = isHi ? "kcal / दिन" : "kcal / day";
+  document.getElementById("unit2").textContent = isHi ? "kcal / दिन" : "kcal / day";
+  document.getElementById("unit3").textContent = isHi ? "kcal / दिन" : "kcal / day";
+  
+  document.getElementById("guideHi").style.display = isHi ? "block" : "none";
+  document.getElementById("guideEn").style.display = isHi ? "none" : "block";
+  document.getElementById("disclaimerText").innerHTML = isHi 
+    ? "<strong>अस्वीकरण:</strong> यह कैलकुलेटर सामान्य स्वास्थ्य जानकारी के लिए है। किसी भी डाइट प्लान से पहले डॉक्टर या डाइटिशियन से सलाह लें।"
+    : "<strong>Medical Disclaimer:</strong> This calculator is for general health education only. Please consult a doctor or dietitian before starting a diet plan.";
+  document.getElementById("footerText").innerHTML = isHi 
+    ? "&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से" 
+    : "&copy; 2026 FitCheckHindi | All Rights Reserved | For Health Education Only";
+}
+
+function calculateCalories() {
+  const isHi = currentLang === "hi";
+  const gender = document.getElementById("gender").value;
+  const age = parseInt(document.getElementById("age").value);
+  const weight = parseFloat(document.getElementById("weight").value);
+  const height = parseFloat(document.getElementById("height").value);
+  const activity = parseFloat(document.getElementById("activity").value);
+
+  if (!age || age < 15 || !weight || weight <= 0 || !height || height <= 0) {
+    alert(isHi ? "कृपया सही उम्र, वजन और लंबाई दर्ज करें!" : "Please enter valid age, weight, and height!");
+    return;
+  }
+
+  let bmr = (10 * weight) + (6.25 * height) - (5 * age);
+  bmr = gender === "male" ? bmr + 5 : bmr - 161;
+
+  const maintain = Math.round(bmr * activity);
+  const loss = Math.max(1200, maintain - 450);
+  const gain = maintain + 450;
+
+  document.getElementById("calMaintain").textContent = maintain;
+  document.getElementById("calLoss").textContent = loss;
+  document.getElementById("calGain").textContent = gain;
+  document.getElementById("resultBox").style.display = "block";
+}
+</script>
+</body>
+</html>
