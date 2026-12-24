@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitCheckHindi - मुफ्त ऑनलाइन BMI कैलकुलेटर। अपनी उम्र, लंबाई और वजन के अनुसार अपना सही बॉडी मास इंडेक्स और स्वस्थ वजन जांचें।">
+  <title>FitCheckHindi - मुफ्त BMI कैलकुलेटर और हेल्थ गाइड</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+    
+    /* Header / Navbar */
+    header { background: #0d6efd; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h2 { font-size: 22px; letter-spacing: 0.5px; }
+    nav { margin-top: 8px; }
+    nav a { color: #e0ecff; text-decoration: none; margin: 0 10px; font-size: 14px; font-weight: 600; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+
+    /* Main Container */
+    .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
+
+    /* Calculator Card */
+    .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
+    h1 { text-align: center; color: #0d6efd; font-size: 24px; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+    .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 140px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13.5px; color: #333; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
+    button { width: 100%; padding: 14px; background-color: #198754; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    button:hover { background-color: #157347; }
+
+    /* Result Box */
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; display: none; text-align: center; }
+    .bmi-value { font-size: 32px; font-weight: bold; margin: 5px 0; }
+    .category { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .ideal-weight { font-size: 14px; font-weight: 600; margin-bottom: 10px; background: rgba(255,255,255,0.7); padding: 6px; border-radius: 6px; }
+    .advice { font-size: 14px; }
+
+    /* Content & SEO Article Section */
+    .article h3 { color: #0d6efd; margin: 18px 0 8px; font-size: 19px; }
+    .article p { margin-bottom: 12px; font-size: 15px; color: #444; }
+    .article ul { margin-left: 20px; margin-bottom: 15px; font-size: 15px; color: #444; }
+    .article li { margin-bottom: 6px; }
+
+    /* Footer & Legal Sections */
+    .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; }
+    .legal-box h4 { color: #222; margin-bottom: 6px; font-size: 16px; }
+    footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>FitCheckHindi</h2>
+  <nav>
+    <a href="#calculator">BMI टूल</a>
+    <a href="#guide">हेल्थ गाइड</a>
+    <a href="#about">हमारे बारे में</a>
+    <a href="#privacy">Privacy Policy</a>
+  </nav>
+</header>
+
+<div class="wrapper">
+
+  <!-- 1. BMI Calculator Tool -->
+  <div class="card" id="calculator">
+    <h1>मुफ्त BMI कैलकुलेटर</h1>
+    <p class="subtitle">अपनी उम्र, वजन और लंबाई के अनुसार अपना सही स्वास्थ्य स्तर जांचें</p>
+
+    <div class="row">
+      <div class="col">
+        <label for="gender">लिंग (Gender):</label>
+        <select id="gender">
+          <option value="male">पुरुष (Male)</option>
+          <option value="female">महिला (Female)</option>
+        </select>
+      </div>
+      <div class="col">
+        <label for="age">उम्र (साल में):</label>
+        <input type="number" id="age" placeholder="जैसे: 28" min="2" max="120">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col">
+        <label for="weight">वजन (किलोग्राम - kg):</label>
+        <input type="number" id="weight" placeholder="जैसे: 65" step="0.1">
+      </div>
+      <div class="col">
+        <label for="unit">लंबाई की इकाई:</label>
+        <select id="unit" onchange="toggleHeightInputs()">
+          <option value="ft">फीट और इंच (Feet/In)</option>
+          <option value="cm">सेंटीमीटर (cm)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" id="ftInputs">
+      <div class="col">
+        <label for="feet">फीट (Feet):</label>
+        <input type="number" id="feet" placeholder="जैसे: 5" min="1" max="8">
+      </div>
+      <div class="col">
+        <label for="inches">इंच (Inches):</label>
+        <input type="number" id="inches" placeholder="जैसे: 6" min="0" max="11" value="0">
+      </div>
+    </div>
+
+    <div class="row" id="cmInput" style="display:none;">
+      <div class="col">
+        <label for="cm">लंबाई (सेंटीमीटर - cm):</label>
+        <input type="number" id="cm" placeholder="जैसे: 168" step="0.1">
+      </div>
+    </div>
+
+    <button onclick="calculateBMI()">अपनी सेहत जांचें (Calculate BMI)</button>
+
+    <div id="resultBox" class="result-box">
+      <div>आपका BMI स्कोर है:</div>
+      <div class="bmi-value" id="bmiScore">0.0</div>
+      <div class="category" id="bmiCategory"></div>
+      <div class="ideal-weight" id="idealWeight"></div>
+      <div class="advice" id="bmiAdvice"></div>
+    </div>
+  </div>
+
+  <!-- 2. SEO Health Guide Article -->
+  <div class="card article" id="guide">
+    <h3>BMI (बॉडी मास इंडेक्स) क्या है और यह क्यों जरूरी है?</h3>
+    <p><strong>FitCheckHindi</strong> पर आपका स्वागत है। BMI यानी <strong>Body Mass Index</strong> एक सरल वैज्ञानिक तरीका है जिससे यह पता लगाया जाता है कि आपकी लंबाई के अनुसार आपका वजन सही है या नहीं। यह शरीर में मौजूद चर्बी (Body Fat) का एक सामान्य अंदाज़ा देता है।</p>
+
+    <h3>BMI चार्ट को कैसे समझें?</h3>
+    <ul>
+      <li><strong>18.5 से कम (कम वजन / Underweight):</strong> इसका मतलब है कि आपके शरीर में पोषण की कमी हो सकती है।</li>
+      <li><strong>18.5 से 24.9 (सामान्य वजन / Healthy):</strong> यह सबसे आदर्श स्थिति है। इसमें बीमारियों का खतरा सबसे कम होता है।</li>
+      <li><strong>25.0 से 29.9 (अधिक वजन / Overweight):</strong> यह चेतावनी है कि आपको अपनी जीवनशैली और खानपान में सुधार करना चाहिए।</li>
+      <li><strong>30.0 या उससे अधिक (मोटापा / Obesity):</strong> अधिक मोटापा डायबिटीज, हाई ब्लड प्रेशर और हृदय रोगों का जोखिम बढ़ा सकता है।</li>
+    </ul>
+
+    <h3>स्वस्थ वजन बनाए रखने के 4 आसान उपाय</h3>
+    <ul>
+      <li><strong>संतुलित आहार लें:</strong> अपने भोजन में हरी सब्जियां, दालें, फल और साबुत अनाज शामिल करें।</li>
+      <li><strong>रोज़ाना व्यायाम करें:</strong> प्रतिदिन कम से कम 30 मिनट तेज़ पैदल चलें या योग करें।</li>
+      <li><strong>पर्याप्त पानी पिएं:</strong> दिन भर में 7 से 8 गिलास पानी पीना पाचन और मेटाबॉलिज्म को बेहतर रखता है।</li>
+      <li><strong>पूरी नींद लें:</strong> रोज़ाना 7–8 घंटे की अच्छी नींद वजन को नियंत्रित रखने में मदद करती है।</li>
+    </ul>
+  </div>
+
+  <!-- 3. About, Contact & Privacy Policy -->
+  <div class="legal-box" id="about">
+    <h4>हमारे बारे में (About Us - FitCheckHindi)</h4>
+    <p>FitCheckHindi एक मुफ्त स्वास्थ्य जागरूकता प्लेटफॉर्म है, जिसे आम लोगों को सरल भाषा में अपनी सेहत जांचने और उपयोगी हेल्थ टूल्स उपलब्ध कराने के उद्देश्य से बनाया गया है।</p>
+    <br>
+    <h4>चिकित्सीय अस्वीकरण (Medical Disclaimer)</h4>
+    <p>इस वेबसाइट पर दी गई जानकारी और कैलकुलेटर के परिणाम केवल सामान्य स्वास्थ्य शिक्षा के लिए हैं। यह किसी डॉक्टर की सलाह या इलाज का विकल्प नहीं है। किसी भी स्वास्थ्य समस्या के लिए हमेशा योग्य डॉक्टर से संपर्क करें।</p>
+  </div>
+
+  <div class="legal-box" id="privacy">
+    <h4>गोपनीयता नीति (Privacy Policy) व संपर्क</h4>
+    <p>हम आपकी गोपनीयता का सम्मान करते हैं। इस कैलकुलेटर में डाला गया आपका वजन, उम्र या लंबाई किसी भी सर्वर पर सेव नहीं किया जाता है; यह केवल आपके मोबाइल/ब्राउज़र में ही गणना करता है। भविष्य में विज्ञापन दिखाने के लिए Google AdSense जैसी थर्ड-पार्टी सेवाओं की कुकीज़ (Cookies) का उपयोग हो सकता है।</p>
+    <p style="margin-top:8px;"><strong>संपर्क करें (Contact):</strong> किसी भी सुझाव या प्रश्न के लिए ईमेल करें: <em>sunilsinghgs98@gmail.com</em></p>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से
+</footer>
+
+<script>
+function toggleHeightInputs() {
+  const unit = document.getElementById("unit").value;
+  document.getElementById("ftInputs").style.display = unit === "ft" ? "flex" : "none";
+  document.getElementById("cmInput").style.display = unit === "cm" ? "flex" : "none";
+}
+
+function calculateBMI() {
+  const age = parseInt(document.getElementById("age").value);
+  const weight = parseFloat(document.getElementById("weight").value);
+  const unit = document.getElementById("unit").value;
+  let heightM = 0;
+
+  if (unit === "ft") {
+    const feet = parseFloat(document.getElementById("feet").value);
+    const inches = parseFloat(document.getElementById("inches").value) || 0;
+    if (!feet || feet <= 0) { alert("कृपया सही फीट दर्ज करें!"); return; }
+    heightM = ((feet * 12) + inches) * 0.0254;
+  } else {
+    const cm = parseFloat(document.getElementById("cm").value);
+    if (!cm || cm <= 0) { alert("कृपया सही सेंटीमीटर दर्ज करें!"); return; }
+    heightM = cm / 100;
+  }
+
+  if (!age || age < 2 || !weight || weight <= 0) {
+    alert("कृपया सही उम्र और वजन दर्ज करें!");
+    return;
+  }
+
+  const bmi = (weight / (heightM * heightM)).toFixed(1);
+  const minIdeal = (18.5 * heightM * heightM).toFixed(1);
+  const maxIdeal = (24.9 * heightM * heightM).toFixed(1);
+
+  const resultBox = document.getElementById("resultBox");
+  const bmiScore = document.getElementById("bmiScore");
+  const bmiCategory = document.getElementById("bmiCategory");
+  const idealWeight = document.getElementById("idealWeight");
+  const bmiAdvice = document.getElementById("bmiAdvice");
+
+  bmiScore.textContent = bmi;
+  idealWeight.textContent = `आपकी लंबाई के अनुसार सही वजन: ${minIdeal} kg से ${maxIdeal} kg`;
+  resultBox.style.display = "block";
+
+  if (age < 18) {
+    resultBox.style.backgroundColor = "#e2e3e5";
+    resultBox.style.color = "#383d41";
+    bmiCategory.textContent = "18 वर्ष से कम उम्र";
+    bmiAdvice.textContent = "बच्चों और किशोरों में उम्र के अनुसार ग्रोथ चार्ट देखा जाता है। सटीक जांच के लिए बाल रोग विशेषज्ञ से मिलें।";
+  } else if (bmi < 18.5) {
+    resultBox.style.backgroundColor = "#fff3cd";
+    resultBox.style.color = "#856404";
+    bmiCategory.textContent = "कम वजन (Underweight)";
+    bmiAdvice.textContent = "आपका वजन सामान्य से कम है। दूध, दालें, सूखे मेवे और प्रोटीन युक्त आहार बढ़ाएं।";
+  } else if (bmi >= 18.5 && bmi <= 24.9) {
+    resultBox.style.backgroundColor = "#d4edda";
+    resultBox.style.color = "#155724";
+    bmiCategory.textContent = "बिल्कुल स्वस्थ वजन (Healthy)";
+    bmiAdvice.textContent = "बधाई हो! आप बिल्कुल फिट हैं। अपनी इस दिनचर्या और संतुलित खानपान को बनाए रखें।";
+  } else if (bmi >= 25 && bmi <= 29.9) {
+    resultBox.style.backgroundColor = "#ffe5d0";
+    resultBox.style.color = "#8a3c00";
+    bmiCategory.textContent = "अधिक वजन (Overweight)";
+    bmiAdvice.textContent = "आपका वजन थोड़ा ज्यादा है। रोज़ 30 मिनट तेज चलें और चीनी व तला-भुना खाना कम करें।";
+  } else {
+    resultBox.style.backgroundColor = "#f8d7da";
+    resultBox.style.color = "#721c24";
+    bmiCategory.textContent = "मोटापा (Obesity)";
+    bmiAdvice.textContent = "यह हृदय और शुगर जैसी बीमारियों का जोखिम बढ़ा सकता है। डॉक्टर की सलाह से डाइट और एक्सरसाइज शुरू करें।";
+  }
+}
+</script>
+
+</body>
+</html>
