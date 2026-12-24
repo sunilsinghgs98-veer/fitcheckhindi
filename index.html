@@ -10,13 +10,13 @@
     body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
     
     /* Header / Navbar */
-    header { background: #0d6efd; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header { background: #0d6efd; color: white; padding: 15px 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     header h2 { font-size: 22px; letter-spacing: 0.5px; }
     .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
     .lang-btn:hover { background: #ffca2c; }
-    nav { margin-top: 10px; }
-    nav a { color: #e0ecff; text-decoration: none; margin: 0 10px; font-size: 14px; font-weight: 600; }
-    nav a:hover { color: #fff; text-decoration: underline; }
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 5px 10px; border-radius: 6px; }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.2); }
 
     /* Main Container */
     .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
@@ -46,7 +46,7 @@
     .article li { margin-bottom: 6px; }
 
     /* Footer & Legal Sections */
-    .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .legal-box { background: #fff; padding: 22px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
     .legal-box h4 { color: #222; margin-bottom: 6px; font-size: 16px; }
     footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
   </style>
@@ -57,68 +57,66 @@
   <h2>FitCheckHindi</h2>
   <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
   <nav>
-    <a href="#calculator" id="navCalc">BMI टूल</a>
-    <a href="water.html">पानी कैलकुलेटर</a>
-    <a href="#guide" id="navGuide">हेल्थ गाइड</a>
-    <a href="#about" id="navAbout">हमारे बारे में</a>
-    <a href="#privacy" id="navPrivacy">Privacy Policy</a>
+    <a href="index.html" class="active" id="navBmi">BMI कैलकुलेटर</a>
+    <a href="water.html" id="navWater">पानी कैलकुलेटर</a>
+    <a href="calorie.html" id="navCal">कैलोरी कैलकुलेटर</a>
   </nav>
 </header>
 
 <div class="wrapper">
 
   <!-- 1. BMI Calculator Tool -->
-  <div class="card" id="calculator">
+  <div class="card">
     <h1 id="mainTitle">मुफ्त BMI कैलकुलेटर</h1>
     <p class="subtitle" id="subTitle">अपनी उम्र, वजन और लंबाई के अनुसार अपना सही स्वास्थ्य स्तर जांचें</p>
 
     <div class="row">
       <div class="col">
-        <label id="lblGender" for="gender">लिंग (Gender):</label>
+        <label id="lblGender" for="gender">लिंग:</label>
         <select id="gender">
-          <option value="male">पुरुष (Male)</option>
-          <option value="female">महिला (Female)</option>
+          <option value="male" id="optMale">पुरुष</option>
+          <option value="female" id="optFemale">महिला</option>
         </select>
       </div>
       <div class="col">
         <label id="lblAge" for="age">उम्र (साल में):</label>
-        <input type="number" id="age" placeholder="जैसे: 28" min="2" max="120">
+        <input type="number" id="age" placeholder="28" min="2" max="120">
       </div>
     </div>
 
     <div class="row">
       <div class="col">
-        <label id="lblWeight" for="weight">वजन (किलोग्राम - kg):</label>
-        <input type="number" id="weight" placeholder="जैसे: 65" step="0.1">
+        <label id="lblWeight" for="weight">वजन (किलोग्राम):</label>
+        <input type="number" id="weight" placeholder="65" step="0.1">
       </div>
       <div class="col">
         <label id="lblUnit" for="unit">लंबाई की इकाई:</label>
         <select id="unit" onchange="toggleHeightInputs()">
-          <option value="ft">फीट और इंच (Feet/In)</option>
-          <option value="cm">सेंटीमीटर (cm)</option>
+          <option value="ft" id="optFt">फीट और इंच</option>
+          <option value="cm" id="optCm">सेंटीमीटर</option>
         </select>
       </div>
     </div>
 
     <div class="row" id="ftInputs">
       <div class="col">
-        <label id="lblFeet" for="feet">फीट (Feet):</label>
-        <input type="number" id="feet" placeholder="जैसे: 5" min="1" max="8">
+        <label id="lblFeet" for="feet">फीट:</label>
+        <input type="number" id="feet" placeholder="5" min="1" max="8">
       </div>
       <div class="col">
-        <label id="lblInches" for="inches">इंच (Inches):</label>
-        <input type="number" id="inches" placeholder="जैसे: 6" min="0" max="11" value="0">
+        <label id="lblInches" for="inches">इंच:</label>
+        <input type="number" id="inches" placeholder="6" min="0" max="11" value="0">
       </div>
     </div>
 
     <div class="row" id="cmInput" style="display:none;">
       <div class="col">
-        <label id="lblCm" for="cm">लंबाई (सेंटीमीटर - cm):</label>
-        <input type="number" id="cm" placeholder="जैसे: 168" step="0.1">
+        <label id="lblCm" for="cm">लंबाई (सेंटीमीटर):</label>
+        <input type="number" id="cm" placeholder="168" step="0.1">
       </div>
     </div>
 
-    <button class="calc-btn" onclick="calculateBMI()" id="btnCalc">अपनी सेहत जांचें (Calculate BMI)</button>
+    <button class="calc-btn" onclick="calculateBMI()" id="btnCalc">अपनी सेहत जांचें</button>
 
     <div id="resultBox" class="result-box">
       <div id="resHeader">आपका BMI स्कोर है:</div>
@@ -130,17 +128,17 @@
   </div>
 
   <!-- 2. Full SEO Health Guide Article (Hindi & English) -->
-  <div class="card article" id="guide">
+  <div class="card article">
     <div id="guideHi">
       <h3>BMI (बॉडी मास इंडेक्स) क्या है और यह क्यों जरूरी है?</h3>
-      <p><strong>FitCheckHindi</strong> पर आपका स्वागत है। BMI यानी <strong>Body Mass Index</strong> एक सरल वैज्ञानिक तरीका है जिससे यह पता लगाया जाता है कि आपकी लंबाई के अनुसार आपका वजन सही है या नहीं। यह शरीर में मौजूद चर्बी (Body Fat) का एक सामान्य अंदाज़ा देता है।</p>
+      <p><strong>FitCheckHindi</strong> पर आपका स्वागत है। BMI एक सरल वैज्ञानिक तरीका है जिससे यह पता लगाया जाता है कि आपकी लंबाई के अनुसार आपका वजन सही है या नहीं। यह शरीर में मौजूद चर्बी का एक सामान्य अंदाज़ा देता है।</p>
 
       <h3>BMI चार्ट को कैसे समझें?</h3>
       <ul>
-        <li><strong>18.5 से कम (कम वजन / Underweight):</strong> इसका मतलब है कि आपके शरीर में पोषण की कमी हो सकती है।</li>
-        <li><strong>18.5 से 24.9 (सामान्य वजन / Healthy):</strong> यह सबसे आदर्श स्थिति है। इसमें बीमारियों का खतरा सबसे कम होता है।</li>
-        <li><strong>25.0 से 29.9 (अधिक वजन / Overweight):</strong> यह चेतावनी है कि आपको अपनी जीवनशैली और खानपान में सुधार करना चाहिए।</li>
-        <li><strong>30.0 या उससे अधिक (मोटापा / Obesity):</strong> अधिक मोटापा डायबिटीज, हाई ब्लड प्रेशर और हृदय रोगों का जोखिम बढ़ा सकता है।</li>
+        <li><strong>18.5 से कम (कम वजन):</strong> इसका मतलब है कि आपके शरीर में पोषण की कमी हो सकती है।</li>
+        <li><strong>18.5 से 24.9 (सामान्य और स्वस्थ वजन):</strong> यह सबसे आदर्श स्थिति है। इसमें बीमारियों का खतरा सबसे कम होता है।</li>
+        <li><strong>25.0 से 29.9 (अधिक वजन):</strong> यह चेतावनी है कि आपको अपनी जीवनशैली और खानपान में सुधार करना चाहिए।</li>
+        <li><strong>30.0 या उससे अधिक (मोटापा):</strong> अधिक मोटापा डायबिटीज, हाई ब्लड प्रेशर और हृदय रोगों का जोखिम बढ़ा सकता है।</li>
       </ul>
 
       <h3>स्वस्थ वजन बनाए रखने के 4 आसान उपाय</h3>
@@ -154,19 +152,19 @@
 
     <div id="guideEn" style="display:none;">
       <h3>What is BMI (Body Mass Index) and Why is it Important?</h3>
-      <p>Welcome to <strong>FitCheckHindi</strong>. <strong>Body Mass Index (BMI)</strong> is a simple scientific screening method used to estimate whether your weight is healthy for your height. It gives a general indication of body fat levels.</p>
+      <p>Welcome to <strong>FitCheckHindi</strong>. Body Mass Index (BMI) is a simple scientific screening method used to estimate whether your weight is healthy for your height. It provides a general indication of body fat levels.</p>
 
       <h3>How to Understand the BMI Chart?</h3>
       <ul>
         <li><strong>Below 18.5 (Underweight):</strong> This indicates that your body may lack essential nutrition.</li>
         <li><strong>18.5 to 24.9 (Healthy Weight):</strong> This is the most ideal weight range with the lowest risk of weight-related health issues.</li>
-        <li><strong>25.0 to 29.9 (Overweight):</strong> A warning sign to improve your diet and daily physical activity.</li>
+        <li><strong>25.0 to 29.9 (Overweight):</strong> A warning sign to improve your daily diet and physical activity.</li>
         <li><strong>30.0 or higher (Obesity):</strong> Higher obesity levels can increase the risk of diabetes, high blood pressure, and heart conditions.</li>
       </ul>
 
       <h3>4 Simple Tips to Maintain a Healthy Weight</h3>
       <ul>
-        <li><strong>Eat a Balanced Diet:</strong> Include green vegetables, pulses, fruits, and whole grains in your meals.</li>
+        <li><strong>Eat a Balanced Diet:</strong> Include green vegetables, pulses, fruits, and whole grains in your daily meals.</li>
         <li><strong>Exercise Daily:</strong> Walk briskly or practice yoga for at least 30 minutes every day.</li>
         <li><strong>Stay Hydrated:</strong> Drinking 7 to 8 glasses of water daily supports digestion and metabolism.</li>
         <li><strong>Get Quality Sleep:</strong> 7–8 hours of restful sleep every night helps regulate body weight.</li>
@@ -174,44 +172,36 @@
     </div>
   </div>
 
-  <!-- 3. About, Medical Disclaimer & Privacy Policy (Hindi & English) -->
-  <div class="legal-box" id="about">
+  <!-- 3. About Us, Medical Disclaimer & Full Privacy Policy (Hindi & English) -->
+  <div class="legal-box">
     <div id="legalHi">
-      <h4>हमारे बारे में (About Us - FitCheckHindi)</h4>
-      <p>FitCheckHindi एक मुफ्त स्वास्थ्य जागरूकता प्लेटफॉर्म है, जिसे आम लोगों को सरल भाषा में अपनी सेहत जांचने और उपयोगी हेल्थ टूल्स उपलब्ध कराने के उद्देश्य से बनाया गया है।</p>
+      <h4>हमारे बारे में (About Us)</h4>
+      <p><strong>FitCheckHindi</strong> एक मुफ्त स्वास्थ्य जागरूकता प्लेटफॉर्म है, जिसे आम लोगों को सरल हिंदी और अंग्रेजी भाषा में अपनी सेहत जांचने और उपयोगी हेल्थ टूल्स उपलब्ध कराने के उद्देश्य से बनाया गया है।</p>
       <br>
       <h4>चिकित्सीय अस्वीकरण (Medical Disclaimer)</h4>
-      <p>इस वेबसाइट पर दी गई जानकारी और कैलकुलेटर के परिणाम केवल सामान्य स्वास्थ्य शिक्षा के लिए हैं। यह किसी डॉक्टर की सलाह या इलाज का विकल्प नहीं है। किसी भी स्वास्थ्य समस्या के लिए हमेशा योग्य डॉक्टर से संपर्क करें।</p>
+      <p>इस वेबसाइट पर दी गई जानकारी और सभी कैलकुलेटर के परिणाम केवल सामान्य स्वास्थ्य शिक्षा के लिए हैं। यह किसी योग्य डॉक्टर की सलाह या इलाज का विकल्प नहीं है। किसी भी स्वास्थ्य समस्या के लिए हमेशा डॉक्टर से संपर्क करें।</p>
+      <br>
+      <h4>गोपनीयता नीति (Privacy Policy) और संपर्क</h4>
+      <p>हम आपकी गोपनीयता का सम्मान करते हैं। इस वेबसाइट के किसी भी टूल में डाला गया आपका वजन, उम्र या लंबाई हमारे किसी भी सर्वर पर सेव नहीं किया जाता; सभी गणनाएं केवल आपके अपने मोबाइल/ब्राउज़र में होती हैं। भविष्य में विज्ञापन दिखाने के लिए <strong>Google AdSense</strong> जैसी थर्ड-पार्टी सेवाओं की कुकीज़ (Cookies) का उपयोग हो सकता है।</p>
+      <p style="margin-top:8px;"><strong>संपर्क करें (Contact Us):</strong> किसी भी सुझाव या प्रश्न के लिए ईमेल करें: <em>sunilsinghgs98@gmail.com</em></p>
     </div>
 
     <div id="legalEn" style="display:none;">
-      <h4>About Us - FitCheckHindi</h4>
-      <p>FitCheckHindi is a free health awareness platform created to provide simple, accessible online health tools and wellness guides for everyone.</p>
+      <h4>About Us</h4>
+      <p><strong>FitCheckHindi</strong> is a free health awareness platform created to provide simple, accessible online health tools and wellness guides in both Hindi and English.</p>
       <br>
       <h4>Medical Disclaimer</h4>
       <p>The information and calculator results provided on this website are for general health education purposes only. It is not a substitute for professional medical advice or treatment. Always consult a qualified doctor for any health concerns.</p>
-    </div>
-  </div>
-
-  <div class="legal-box" id="privacy">
-    <div id="privacyHi">
-      <h4>गोपनीयता नीति (Privacy Policy) व संपर्क</h4>
-      <p>हम आपकी गोपनीयता का सम्मान करते हैं। इस कैलकुलेटर में डाला गया आपका वजन, उम्र या लंबाई किसी भी सर्वर पर सेव नहीं किया जाता है; यह केवल आपके मोबाइल/ब्राउज़र में ही गणना करता है। भविष्य में विज्ञापन दिखाने के लिए Google AdSense जैसी थर्ड-पार्टी सेवाओं की कुकीज़ (Cookies) का उपयोग हो सकता है।</p>
-      <p style="margin-top:8px;"><strong>संपर्क करें (Contact):</strong> किसी भी सुझाव या प्रश्न के लिए ईमेल करें: <em>sunilsinghgs98@gmail.com</em></p>
-    </div>
-
-    <div id="privacyEn" style="display:none;">
+      <br>
       <h4>Privacy Policy & Contact</h4>
-      <p>We respect your privacy. Your age, weight, or height entered into this calculator is never saved on any server; all calculations happen locally inside your browser. Third-party services like Google AdSense may use cookies in the future to display relevant advertisements.</p>
-      <p style="margin-top:8px;"><strong>Contact Us:</strong> For any suggestions or queries, email us at: <em>sunilsinghgs98@gmail.com</em></p>
+      <p>We respect your privacy. Your age, weight, or height entered into our calculators is never stored on any server; all calculations happen locally inside your browser. Third-party vendors, including <strong>Google AdSense</strong>, may use cookies in the future to serve ads based on user visits.</p>
+      <p style="margin-top:8px;"><strong>Contact Us:</strong> For any queries or feedback, email us at: <em>sunilsinghgs98@gmail.com</em></p>
     </div>
   </div>
 
 </div>
 
-<footer>
-  &copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित (All Rights Reserved) | केवल स्वास्थ्य शिक्षा के उद्देश्य से
-</footer>
+<footer id="footerText">&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से</footer>
 
 <script>
 let currentLang = "hi";
@@ -221,29 +211,32 @@ function switchLanguage() {
   const isHi = currentLang === "hi";
   
   document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
-  document.getElementById("navCalc").textContent = isHi ? "BMI टूल" : "BMI Tool";
-  document.getElementById("navGuide").textContent = isHi ? "हेल्थ गाइड" : "Health Guide";
-  document.getElementById("navAbout").textContent = isHi ? "हमारे बारे में" : "About Us";
-  document.getElementById("navPrivacy").textContent = isHi ? "Privacy Policy" : "Privacy Policy";
+  document.getElementById("navBmi").textContent = isHi ? "BMI कैलकुलेटर" : "BMI Calculator";
+  document.getElementById("navWater").textContent = isHi ? "पानी कैलकुलेटर" : "Water Calculator";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी कैलकुलेटर" : "Calorie Calculator";
   
   document.getElementById("mainTitle").textContent = isHi ? "मुफ्त BMI कैलकुलेटर" : "Free BMI Calculator";
   document.getElementById("subTitle").textContent = isHi ? "अपनी उम्र, वजन और लंबाई के अनुसार अपना सही स्वास्थ्य स्तर जांचें" : "Check your healthy weight range based on age, height, and weight";
-  document.getElementById("lblGender").textContent = isHi ? "लिंग (Gender):" : "Gender:";
+  document.getElementById("lblGender").textContent = isHi ? "लिंग:" : "Gender:";
+  document.getElementById("optMale").textContent = isHi ? "पुरुष" : "Male";
+  document.getElementById("optFemale").textContent = isHi ? "महिला" : "Female";
   document.getElementById("lblAge").textContent = isHi ? "उम्र (साल में):" : "Age (in years):";
-  document.getElementById("lblWeight").textContent = isHi ? "वजन (किलोग्राम - kg):" : "Weight (in kg):";
+  document.getElementById("lblWeight").textContent = isHi ? "वजन (किलोग्राम):" : "Weight (in kg):";
   document.getElementById("lblUnit").textContent = isHi ? "लंबाई की इकाई:" : "Height Unit:";
-  document.getElementById("lblFeet").textContent = isHi ? "फीट (Feet):" : "Feet:";
-  document.getElementById("lblInches").textContent = isHi ? "इंच (Inches):" : "Inches:";
-  document.getElementById("lblCm").textContent = isHi ? "लंबाई (सेंटीमीटर - cm):" : "Height (in cm):";
-  document.getElementById("btnCalc").textContent = isHi ? "अपनी सेहत जांचें (Calculate BMI)" : "Calculate BMI";
+  document.getElementById("optFt").textContent = isHi ? "फीट और इंच" : "Feet & Inches";
+  document.getElementById("optCm").textContent = isHi ? "सेंटीमीटर" : "Centimeters";
+  document.getElementById("lblFeet").textContent = isHi ? "फीट:" : "Feet:";
+  document.getElementById("lblInches").textContent = isHi ? "इंच:" : "Inches:";
+  document.getElementById("lblCm").textContent = isHi ? "लंबाई (सेंटीमीटर):" : "Height (in cm):";
+  document.getElementById("btnCalc").textContent = isHi ? "अपनी सेहत जांचें" : "Calculate BMI";
   
   document.getElementById("guideHi").style.display = isHi ? "block" : "none";
   document.getElementById("guideEn").style.display = isHi ? "none" : "block";
   document.getElementById("legalHi").style.display = isHi ? "block" : "none";
   document.getElementById("legalEn").style.display = isHi ? "none" : "block";
-  document.getElementById("privacyHi").style.display = isHi ? "block" : "none";
-  document.getElementById("privacyEn").style.display = isHi ? "none" : "block";
-  
+  document.getElementById("footerText").innerHTML = isHi 
+    ? "&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से" 
+    : "&copy; 2026 FitCheckHindi | All Rights Reserved | For Health Education Only";
   document.getElementById("resultBox").style.display = "none";
 }
 
@@ -294,19 +287,19 @@ function calculateBMI() {
     document.getElementById("bmiAdvice").textContent = isHi ? "बच्चों और किशोरों में उम्र के अनुसार ग्रोथ चार्ट देखा जाता है। सटीक जांच के लिए बाल रोग विशेषज्ञ से मिलें।" : "For children and teens, age-specific growth charts are used. Please consult a pediatrician.";
   } else if (bmi < 18.5) {
     resultBox.style.backgroundColor = "#fff3cd"; resultBox.style.color = "#856404";
-    document.getElementById("bmiCategory").textContent = isHi ? "कम वजन (Underweight)" : "Underweight";
+    document.getElementById("bmiCategory").textContent = isHi ? "कम वजन" : "Underweight";
     document.getElementById("bmiAdvice").textContent = isHi ? "आपका वजन सामान्य से कम है। दूध, दालें, सूखे मेवे और प्रोटीन युक्त आहार बढ़ाएं।" : "Your weight is below normal. Focus on a nutrient-rich, protein-packed balanced diet.";
   } else if (bmi <= 24.9) {
     resultBox.style.backgroundColor = "#d4edda"; resultBox.style.color = "#155724";
-    document.getElementById("bmiCategory").textContent = isHi ? "बिल्कुल स्वस्थ वजन (Healthy)" : "Healthy Weight";
+    document.getElementById("bmiCategory").textContent = isHi ? "बिल्कुल स्वस्थ वजन" : "Healthy Weight";
     document.getElementById("bmiAdvice").textContent = isHi ? "बधाई हो! आप बिल्कुल फिट हैं। अपनी इस दिनचर्या और संतुलित खानपान को बनाए रखें।" : "Congratulations! You are in the healthy weight range. Maintain your balanced diet and active routine.";
   } else if (bmi <= 29.9) {
     resultBox.style.backgroundColor = "#ffe5d0"; resultBox.style.color = "#8a3c00";
-    document.getElementById("bmiCategory").textContent = isHi ? "अधिक वजन (Overweight)" : "Overweight";
+    document.getElementById("bmiCategory").textContent = isHi ? "अधिक वजन" : "Overweight";
     document.getElementById("bmiAdvice").textContent = isHi ? "आपका वजन थोड़ा ज्यादा है। रोज़ 30 मिनट तेज़ चलें और चीनी व तला-भुना खाना कम करें।" : "Your weight is slightly high. Try 30 minutes of brisk walking daily and limit sugary or fried foods.";
   } else {
     resultBox.style.backgroundColor = "#f8d7da"; resultBox.style.color = "#721c24";
-    document.getElementById("bmiCategory").textContent = isHi ? "मोटापा (Obesity)" : "Obesity";
+    document.getElementById("bmiCategory").textContent = isHi ? "मोटापा" : "Obesity";
     document.getElementById("bmiAdvice").textContent = isHi ? "यह हृदय और शुगर जैसी बीमारियों का जोखिम बढ़ा सकता है। डॉक्टर की सलाह से डाइट और एक्सरसाइज शुरू करें।" : "Higher obesity increases health risks. Consult a doctor or dietitian for a structured fitness plan.";
   }
 }
