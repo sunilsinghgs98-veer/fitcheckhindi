@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitCheckHindi - वैज्ञानिक Pregnancy Due Date कैलकुलेटर (Hindi & English)। अंतिम पीरियड डेट (LMP) से अपनी संभावित डिलीवरी डेट और गर्भावस्था सप्ताह जानें।">
+  <title>FitCheckHindi - Pregnancy Due Date Calculator (Hindi & English)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+    header { background: #0d6efd; color: white; padding: 15px 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h2 { font-size: 22px; }
+    .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,0.12); }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.28); }
+    .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
+    h1 { text-align: center; color: #d63384; font-size: 23px; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+    .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 150px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13.5px; color: #333; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
+    button.calc-btn { width: 100%; padding: 14px; background-color: #d63384; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; display: none; text-align: center; background-color: #f8d7da; color: #58151c; }
+    .due-date { font-size: 26px; font-weight: bold; margin: 6px 0; color: #b02a37; }
+    .sub-info { font-size: 15px; font-weight: 600; margin-bottom: 8px; background: rgba(255,255,255,0.75); padding: 8px; border-radius: 6px; }
+    .article h3 { color: #d63384; margin: 18px 0 8px; font-size: 19px; }
+    .article p, .article ul { margin-bottom: 12px; font-size: 15px; color: #444; }
+    .article ul { margin-left: 20px; }
+    .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; }
+    footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>FitCheckHindi</h2>
+  <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
+  <nav>
+    <a href="index.html" id="navBmi">BMI टूल</a>
+    <a href="water.html" id="navWater">पानी टूल</a>
+    <a href="calorie.html" id="navCal">कैलोरी टूल</a>
+    <a href="pregnancy.html" class="active" id="navPreg">प्रेग्नेंसी डेट</a>
+    <a href="sugar-bp.html" id="navSugar">शुगर और BP</a>
+    <a href="ovulation.html" id="navOvu">ओव्यूलेशन टूल</a>
+  </nav>
+</header>
+
+<div class="wrapper">
+  <div class="card">
+    <h1 id="mainTitle">प्रेग्नेंसी डिलीवरी डेट कैलकुलेटर</h1>
+    <p class="subtitle" id="subTitle">अंतिम पीरियड की तारीख (LMP) से अपनी संभावित डिलीवरी डेट और सप्ताह जानें</p>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblLmp" for="lmpDate">अंतिम पीरियड शुरू होने की तारीख (LMP):</label>
+        <input type="date" id="lmpDate">
+      </div>
+      <div class="col">
+        <label id="lblCycle" for="cycleLen">औसत पीरियड साइकिल (दिन):</label>
+        <select id="cycleLen">
+          <option value="28" id="optC28">28 दिन (सामान्य)</option>
+          <option value="25" id="optC25">25 दिन</option>
+          <option value="26" id="optC26">26 दिन</option>
+          <option value="27" id="optC27">27 दिन</option>
+          <option value="29" id="optC29">29 दिन</option>
+          <option value="30" id="optC30">30 दिन</option>
+          <option value="32" id="optC32">32 दिन</option>
+          <option value="35" id="optC35">35 दिन</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculateDueDate()" id="btnCalc">संभावित डिलीवरी डेट जांचें</button>
+
+    <div id="resultBox" class="result-box">
+      <div id="resHeader">आपकी संभावित डिलीवरी डेट (EDD):</div>
+      <div class="due-date" id="eddDisplay">-</div>
+      <div class="sub-info" id="gestAgeDisplay">-</div>
+      <div style="font-size:13.5px;" id="trimesterAdvice"></div>
+    </div>
+  </div>
+
+  <div class="card article">
+    <div id="guideHi">
+      <h3>डिलीवरी डेट (EDD) की गणना कैसे की जाती है?</h3>
+      <p>चिकित्सा विज्ञान (ACOG गाइडलाइन और Naegele's Rule) के अनुसार, सामान्य गर्भावस्था अंतिम मासिक धर्म (LMP) के पहले दिन से <strong>280 दिन (40 सप्ताह)</strong> तक चलती है। यदि आपका मासिक चक्र 28 दिनों से कम या ज्यादा है, तो यह कैलकुलेटर उस अंतर को भी समायोजित करता है।</p>
+      <h3>गर्भावस्था की तीन तिमाही (Trimesters)</h3>
+      <ul>
+        <li><strong>पहली तिमाही (1 से 12 सप्ताह):</strong> भ्रूण के प्रमुख अंगों का विकास होता है। फोलिक एसिड और डॉक्टर की जांच बेहद जरूरी है।</li>
+        <li><strong>दूसरी तिमाही (13 से 27 सप्ताह):</strong> इसे सबसे आरामदायक समय माना जाता है; इसमें अल्ट्रासाउंड (Anomaly Scan) किया जाता है।</li>
+        <li><strong>तीसरी तिमाही (28 से 40 सप्ताह):</strong> शिशु का वजन तेजी से बढ़ता है और शरीर प्रसव के लिए तैयार होता है।</li>
+      </ul>
+    </div>
+
+    <div id="guideEn" style="display:none;">
+      <h3>How is the Estimated Due Date (EDD) Calculated?</h3>
+      <p>According to ACOG clinical guidelines and Naegele’s Rule, a full-term pregnancy lasts approximately <strong>280 days (40 weeks)</strong> from the first day of your Last Menstrual Period (LMP). This calculator also adjusts for cycle lengths shorter or longer than 28 days.</p>
+      <h3>The Three Trimesters of Pregnancy</h3>
+      <ul>
+        <li><strong>First Trimester (Weeks 1–12):</strong> Crucial organ development occurs. Prenatal vitamins (folic acid) and early checkups are vital.</li>
+        <li><strong>Second Trimester (Weeks 13–27):</strong> Often the most comfortable phase; routine anatomy ultrasound scans are typically performed.</li>
+        <li><strong>Third Trimester (Weeks 28–40):</strong> Rapid fetal weight gain occurs as the body prepares for delivery.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="legal-box">
+    <p id="disclaimerText"><strong>अस्वीकरण (Medical Disclaimer):</strong> यह कैलकुलेटर केवल सामान्य स्वास्थ्य शिक्षा के लिए है। अल्ट्रासाउंड (USG) रिपोर्ट के आधार पर डॉक्टर द्वारा बताई गई तारीख ही सबसे सटीक मानी जाती है।</p>
+  </div>
+</div>
+
+<footer id="footerText">&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से</footer>
+
+<script>
+let currentLang = "hi";
+
+function switchLanguage() {
+  currentLang = currentLang === "hi" ? "en" : "hi";
+  const isHi = currentLang === "hi";
+  document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
+  document.getElementById("navBmi").textContent = isHi ? "BMI टूल" : "BMI Tool";
+  document.getElementById("navWater").textContent = isHi ? "पानी टूल" : "Water Tool";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी टूल" : "Calorie Tool";
+  document.getElementById("navPreg").textContent = isHi ? "प्रेग्नेंसी डेट" : "Due Date";
+  document.getElementById("navSugar").textContent = isHi ? "शुगर और BP" : "Sugar & BP";
+  document.getElementById("navOvu").textContent = isHi ? "ओव्यूलेशन टूल" : "Ovulation";
+  
+  document.getElementById("mainTitle").textContent = isHi ? "प्रेग्नेंसी डिलीवरी डेट कैलकुलेटर" : "Pregnancy Due Date Calculator";
+  document.getElementById("subTitle").textContent = isHi ? "अंतिम पीरियड की तारीख (LMP) से अपनी संभावित डिलीवरी डेट और सप्ताह जानें" : "Estimate your delivery date and current pregnancy week from your LMP";
+  document.getElementById("lblLmp").textContent = isHi ? "अंतिम पीरियड शुरू होने की तारीख (LMP):" : "First Day of Last Period (LMP):";
+  document.getElementById("lblCycle").textContent = isHi ? "औसत पीरियड साइकिल (दिन):" : "Average Cycle Length (Days):";
+  document.getElementById("optC28").textContent = isHi ? "28 दिन (सामान्य)" : "28 Days (Standard)";
+  document.getElementById("optC25").textContent = isHi ? "25 दिन" : "25 Days";
+  document.getElementById("optC26").textContent = isHi ? "26 दिन" : "26 Days";
+  document.getElementById("optC27").textContent = isHi ? "27 दिन" : "27 Days";
+  document.getElementById("optC29").textContent = isHi ? "29 दिन" : "29 Days";
+  document.getElementById("optC30").textContent = isHi ? "30 दिन" : "30 Days";
+  document.getElementById("optC32").textContent = isHi ? "32 दिन" : "32 Days";
+  document.getElementById("optC35").textContent = isHi ? "35 दिन" : "35 Days";
+  document.getElementById("btnCalc").textContent = isHi ? "संभावित डिलीवरी डेट जांचें" : "Calculate Due Date";
+  document.getElementById("guideHi").style.display = isHi ? "block" : "none";
+  document.getElementById("guideEn").style.display = isHi ? "none" : "block";
+  document.getElementById("disclaimerText").innerHTML = isHi 
+    ? "<strong>अस्वीकरण (Medical Disclaimer):</strong> यह कैलकुलेटर केवल सामान्य स्वास्थ्य शिक्षा के लिए है। अल्ट्रासाउंड (USG) रिपोर्ट के आधार पर डॉक्टर द्वारा बताई गई तारीख ही सबसे सटीक मानी जाती है।"
+    : "<strong>Medical Disclaimer:</strong> This tool is for educational purposes only. An early ultrasound scan performed by your doctor provides the most accurate due date.";
+  document.getElementById("footerText").innerHTML = isHi 
+    ? "&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से" 
+    : "&copy; 2026 FitCheckHindi | All Rights Reserved | For Health Education Only";
+  document.getElementById("resultBox").style.display = "none";
+}
+
+function calculateDueDate() {
+  const isHi = currentLang === "hi";
+  const lmpVal = document.getElementById("lmpDate").value;
+  const cycle = parseInt(document.getElementById("cycleLen").value);
+
+  if (!lmpVal) {
+    alert(isHi ? "कृपया अंतिम पीरियड की तारीख चुनें!" : "Please select your Last Menstrual Period date!");
+    return;
+  }
+
+  const lmp = new Date(lmpVal + "T00:00:00");
+  const today = new Date();
+  const cycleDiff = cycle - 28;
+  
+  const edd = new Date(lmp);
+  edd.setDate(edd.getDate() + 280 + cycleDiff);
+
+  const diffTime = today - lmp;
+  const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0 || diffDays > 300) {
+    alert(isHi ? "कृपया पिछले 9–10 महीनों के भीतर की सही तारीख चुनें!" : "Please select a valid LMP date within the last 42 weeks!");
+    return;
+  }
+
+  const weeks = Math.floor(diffDays / 7);
+  const days = diffDays % 7;
+  let trimester = "";
+  if (weeks < 13) trimester = isHi ? "पहली तिमाही (1st Trimester)" : "1st Trimester";
+  else if (weeks < 28) trimester = isHi ? "दूसरी तिमाही (2nd Trimester)" : "2nd Trimester";
+  else trimester = isHi ? "तीसरी तिमाही (3rd Trimester)" : "3rd Trimester";
+
+  const options = { day: 'numeric', month: 'long', year: 'numeric' };
+  const formattedEdd = edd.toLocaleDateString(isHi ? 'hi-IN' : 'en-US', options);
+
+  document.getElementById("resHeader").textContent = isHi ? "आपकी संभावित डिलीवरी डेट (EDD):" : "Estimated Due Date (EDD):";
+  document.getElementById("eddDisplay").textContent = formattedEdd;
+  document.getElementById("gestAgeDisplay").textContent = isHi 
+    ? `वर्तमान स्थिति: ${weeks} सप्ताह, ${days} दिन (${trimester})`
+    : `Current Progress: ${weeks} Weeks, ${days} Days (${trimester})`;
+  document.getElementById("trimesterAdvice").textContent = isHi 
+    ? "नोट: केवल लगभग 4–5% शिशु ठीक इसी तारीख को जन्म लेते हैं; 37 से 42 सप्ताह के बीच प्रसव सामान्य माना जाता है।"
+    : "Note: Only about 4–5% of babies arrive on the exact due date; delivery between 37 and 42 weeks is considered full-term.";
+  document.getElementById("resultBox").style.display = "block";
+}
+</script>
+</body>
+</html>
