@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitCheckHindi - Period और Ovulation कैलकुलेटर (Hindi & English)। अपनी अगली पीरियड डेट और सबसे फर्टाइल दिनों की सटीक गणना करें।">
+  <title>FitCheckHindi - Period & Ovulation Calculator (Hindi & English)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+    header { background: #0d6efd; color: white; padding: 15px 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h2 { font-size: 22px; }
+    .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,0.12); }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.28); }
+    .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
+    h1 { text-align: center; color: #6f42c1; font-size: 23px; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+    .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 150px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13.5px; color: #333; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
+    button.calc-btn { width: 100%; padding: 14px; background-color: #6f42c1; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; display: none; background-color: #e2d9f3; color: #3d1c7a; text-align: center; }
+    .res-item { background: #fff; padding: 12px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .res-val { font-size: 20px; font-weight: bold; color: #6f42c1; margin-top: 4px; }
+    .article h3 { color: #6f42c1; margin: 18px 0 8px; font-size: 19px; }
+    .article p, .article ul { margin-bottom: 12px; font-size: 15px; color: #444; }
+    .article ul { margin-left: 20px; }
+    .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; }
+    footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>FitCheckHindi</h2>
+  <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
+  <nav>
+    <a href="index.html" id="navBmi">BMI टूल</a>
+    <a href="water.html" id="navWater">पानी टूल</a>
+    <a href="calorie.html" id="navCal">कैलोरी टूल</a>
+    <a href="pregnancy.html" id="navPreg">प्रेग्नेंसी डेट</a>
+    <a href="sugar-bp.html" id="navSugar">शुगर और BP</a>
+    <a href="ovulation.html" class="active" id="navOvu">ओव्यूलेशन टूल</a>
+  </nav>
+</header>
+
+<div class="wrapper">
+  <div class="card">
+    <h1 id="mainTitle">पीरियड और ओव्यूलेशन कैलकुलेटर</h1>
+    <p class="subtitle" id="subTitle">अपनी अगली पीरियड डेट और सबसे अधिक फर्टाइल दिनों की जानकारी पाएं</p>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblLastPeriod" for="lastPeriod">पिछला पीरियड शुरू होने की तारीख:</label>
+        <input type="date" id="lastPeriod">
+      </div>
+      <div class="col">
+        <label id="lblCycle" for="cycleLen">पीरियड साइकिल की लंबाई (दिन):</label>
+        <select id="cycleLen">
+          <option value="28" id="optC28">28 दिन (सामान्य)</option>
+          <option value="24" id="optC24">24 दिन</option>
+          <option value="25" id="optC25">25 दिन</option>
+          <option value="26" id="optC26">26 दिन</option>
+          <option value="27" id="optC27">27 दिन</option>
+          <option value="29" id="optC29">29 दिन</option>
+          <option value="30" id="optC30">30 दिन</option>
+          <option value="32" id="optC32">32 दिन</option>
+          <option value="35" id="optC35">35 दिन</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calculateOvulation()" id="btnCalc">पीरियड और ओव्यूलेशन जांचें</button>
+
+    <div id="resultBox" class="result-box">
+      <div class="res-item">
+        <div style="font-size:13px; font-weight:600;" id="lblFertile">सबसे अधिक फर्टाइल दिन (Fertile Window):</div>
+        <div class="res-val" id="fertileDates">-</div>
+      </div>
+      <div class="res-item">
+        <div style="font-size:13px; font-weight:600;" id="lblOvuDay">संभावित ओव्यूलेशन का दिन (Ovulation Day):</div>
+        <div class="res-val" id="ovuDate">-</div>
+      </div>
+      <div class="res-item" style="margin-bottom:0;">
+        <div style="font-size:13px; font-weight:600;" id="lblNextPeriod">अगली संभावित पीरियड डेट:</div>
+        <div class="res-val" style="color:#d63384;" id="nextPeriodDate">-</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card article">
+    <div id="guideHi">
+      <h3>ओव्यूलेशन (Ovulation) और फर्टाइल विंडो क्या है?</h3>
+      <p>चिकित्सा विज्ञान (ACOG) के अनुसार, ओव्यूलेशन वह प्रक्रिया है जब अंडाशय (Ovary) से एक परिपक्व अंडा निकलता है। यह आमतौर पर आपकी <strong>अगली पीरियड डेट से लगभग 14 दिन पहले</strong> होता है।</p>
+      <ul>
+        <li><strong>फर्टाइल विंडो (Fertile Window):</strong> ओव्यूलेशन से 5 दिन पहले और ओव्यूलेशन के दिन को मिलाकर कुल 6 दिन गर्भधारण के लिए सबसे अनुकूल होते हैं।</li>
+        <li><strong>अनियमित पीरियड्स:</strong> यदि आपका मासिक चक्र हर महीने बदलता रहता है, तो सटीक जांच के लिए स्त्री रोग विशेषज्ञ (Gynecologist) से परामर्श लें।</li>
+      </ul>
+    </div>
+    <div id="guideEn" style="display:none;">
+      <h3>What are Ovulation and the Fertile Window?</h3>
+      <p>According to ACOG guidelines, ovulation occurs when a mature egg is released from the ovary—typically about <strong>14 days before your next expected period</strong>.</p>
+      <ul>
+        <li><strong>Fertile Window:</strong> The 5 days leading up to ovulation plus the day of ovulation itself (6 days total) represent the highest chance of conception.</li>
+        <li><strong>Irregular Cycles:</strong> If your cycle length varies significantly each month, consult a gynecologist for personalized guidance.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="legal-box">
+    <p id="disclaimerText"><strong>अस्वीकरण (Medical Disclaimer):</strong> यह कैलकुलेटर केवल सामान्य स्वास्थ्य जागरूकता के लिए है। इसका उपयोग गर्भनिरोधक (Contraception) के रूप में न करें।</p>
+  </div>
+</div>
+
+<footer id="footerText">&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से</footer>
+
+<script>
+let currentLang = "hi";
+
+function switchLanguage() {
+  currentLang = currentLang === "hi" ? "en" : "hi";
+  const isHi = currentLang === "hi";
+  document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
+  document.getElementById("navBmi").textContent = isHi ? "BMI टूल" : "BMI Tool";
+  document.getElementById("navWater").textContent = isHi ? "पानी टूल" : "Water Tool";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी टूल" : "Calorie Tool";
+  document.getElementById("navPreg").textContent = isHi ? "प्रेग्नेंसी डेट" : "Due Date";
+  document.getElementById("navSugar").textContent = isHi ? "शुगर और BP" : "Sugar & BP";
+  document.getElementById("navOvu").textContent = isHi ? "ओव्यूलेशन टूल" : "Ovulation";
+
+  document.getElementById("mainTitle").textContent = isHi ? "पीरियड और ओव्यूलेशन कैलकुलेटर" : "Period & Ovulation Calculator";
+  document.getElementById("subTitle").textContent = isHi ? "अपनी अगली पीरियड डेट और सबसे अधिक फर्टाइल दिनों की जानकारी पाएं" : "Estimate your next period date and most fertile days";
+  document.getElementById("lblLastPeriod").textContent = isHi ? "पिछला पीरियड शुरू होने की तारीख:" : "First Day of Last Period:";
+  document.getElementById("lblCycle").textContent = isHi ? "पीरियड साइकिल की लंबाई (दिन):" : "Average Cycle Length (Days):";
+  document.getElementById("optC28").textContent = isHi ? "28 दिन (सामान्य)" : "28 Days (Standard)";
+  document.getElementById("optC24").textContent = isHi ? "24 दिन" : "24 Days";
+  document.getElementById("optC25").textContent = isHi ? "25 दिन" : "25 Days";
+  document.getElementById("optC26").textContent = isHi ? "26 दिन" : "26 Days";
+  document.getElementById("optC27").textContent = isHi ? "27 दिन" : "27 Days";
+  document.getElementById("optC29").textContent = isHi ? "29 दिन" : "29 Days";
+  document.getElementById("optC30").textContent = isHi ? "30 दिन" : "30 Days";
+  document.getElementById("optC32").textContent = isHi ? "32 दिन" : "32 Days";
+  document.getElementById("optC35").textContent = isHi ? "35 दिन" : "35 Days";
+  document.getElementById("btnCalc").textContent = isHi ? "पीरियड और ओव्यूलेशन जांचें" : "Calculate Ovulation";
+  document.getElementById("lblFertile").textContent = isHi ? "सबसे अधिक फर्टाइल दिन (Fertile Window):" : "Most Fertile Days (Fertile Window):";
+  document.getElementById("lblOvuDay").textContent = isHi ? "संभावित ओव्यूलेशन का दिन (Ovulation Day):" : "Estimated Ovulation Day:";
+  document.getElementById("lblNextPeriod").textContent = isHi ? "अगली संभावित पीरियड डेट:" : "Next Expected Period Date:";
+
+  document.getElementById("guideHi").style.display = isHi ? "block" : "none";
+  document.getElementById("guideEn").style.display = isHi ? "none" : "block";
+  document.getElementById("disclaimerText").innerHTML = isHi 
+    ? "<strong>अस्वीकरण (Medical Disclaimer):</strong> यह कैलकुलेटर केवल सामान्य स्वास्थ्य जागरूकता के लिए है। इसका उपयोग गर्भनिरोधक (Contraception) के रूप में न करें।"
+    : "<strong>Medical Disclaimer:</strong> This calculator is for general health education only and should not be used as a form of birth control.";
+  document.getElementById("footerText").innerHTML = isHi 
+    ? "&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से" 
+    : "&copy; 2026 FitCheckHindi | All Rights Reserved | For Health Education Only";
+  document.getElementById("resultBox").style.display = "none";
+}
+
+function calculateOvulation() {
+  const isHi = currentLang === "hi";
+  const lpVal = document.getElementById("lastPeriod").value;
+  const cycle = parseInt(document.getElementById("cycleLen").value);
+
+  if (!lpVal) {
+    alert(isHi ? "कृपया पिछले पीरियड की तारीख चुनें!" : "Please select your last period start date!");
+    return;
+  }
+
+  const lp = new Date(lpVal + "T00:00:00");
+  const nextPeriod = new Date(lp);
+  nextPeriod.setDate(nextPeriod.getDate() + cycle);
+
+  const ovuDay = new Date(nextPeriod);
+  ovuDay.setDate(ovuDay.getDate() - 14);
+
+  const fertileStart = new Date(ovuDay);
+  fertileStart.setDate(fertileStart.getDate() - 5);
+
+  const opts = { day: 'numeric', month: 'short', year: 'numeric' };
+  const locale = isHi ? 'hi-IN' : 'en-US';
+
+  document.getElementById("fertileDates").textContent = `${fertileStart.toLocaleDateString(locale, opts)} — ${ovuDay.toLocaleDateString(locale, opts)}`;
+  document.getElementById("ovuDate").textContent = ovuDay.toLocaleDateString(locale, opts);
+  document.getElementById("nextPeriodDate").textContent = nextPeriod.toLocaleDateString(locale, opts);
+  document.getElementById("resultBox").style.display = "block";
+}
+</script>
+</body>
+</html>
