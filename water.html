@@ -3,24 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FitCheckHindi - मुफ्त Daily Water Intake कैलकुलेटर। अपने वजन, मौसम और व्यायाम के अनुसार जानें कि आपको रोज़ाना कितना पानी पीना चाहिए।">
-  <title>FitCheckHindi - रोज़ कितना पानी पिएं (Water Intake Calculator)</title>
+  <meta name="description" content="FitCheckHindi - मुफ्त Daily Water Intake कैलकुलेटर (Hindi & English)। जानें कि आपको रोज़ाना कितना पानी पीना चाहिए।">
+  <title>FitCheckHindi - Daily Water Intake Calculator (Hindi & English)</title>
   <style>
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
     body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
-    
-    /* Header / Navbar */
-    header { background: #0d6efd; color: white; padding: 15px 20px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header { background: #0d6efd; color: white; padding: 15px 15px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
     header h2 { font-size: 22px; letter-spacing: 0.5px; }
     .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
-    nav { margin-top: 10px; }
-    nav a { color: #e0ecff; text-decoration: none; margin: 0 10px; font-size: 14px; font-weight: 600; }
-    nav a:hover, nav a.active { color: #fff; text-decoration: underline; }
-
-    /* Main Container */
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 4px 8px; border-radius: 5px; }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.2); }
     .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
-
-    /* Calculator Card */
     .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
     h1 { text-align: center; color: #0d6efd; font-size: 24px; margin-bottom: 5px; }
     .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
@@ -29,19 +23,13 @@
     label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13.5px; color: #333; }
     input, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
     button.calc-btn { width: 100%; padding: 14px; background-color: #0dcaf0; color: #000; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
-    button.calc-btn:hover { background-color: #31d2f2; }
-
-    /* Result Box */
     .result-box { margin-top: 20px; padding: 18px; border-radius: 10px; display: none; text-align: center; background-color: #cff4fc; color: #055160; }
     .water-value { font-size: 32px; font-weight: bold; margin: 5px 0; color: #084298; }
     .glasses { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
     .advice { font-size: 14px; }
-
-    /* Article & Legal */
     .article h3 { color: #0d6efd; margin: 18px 0 8px; font-size: 19px; }
     .article p, .article ul { margin-bottom: 12px; font-size: 15px; color: #444; }
     .article ul { margin-left: 20px; }
-    .article li { margin-bottom: 6px; }
     .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; }
     footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
   </style>
@@ -52,30 +40,28 @@
   <h2>FitCheckHindi</h2>
   <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
   <nav>
-    <a href="index.html" id="navBmi">BMI टूल</a>
+    <a href="index.html" id="navBmi">BMI कैलकुलेटर</a>
     <a href="water.html" class="active" id="navWater">पानी कैलकुलेटर</a>
-    <a href="#guide" id="navGuide">हेल्थ गाइड</a>
+    <a href="calorie.html" id="navCal">कैलोरी कैलकुलेटर</a>
   </nav>
 </header>
 
 <div class="wrapper">
-
-  <!-- Water Intake Calculator -->
   <div class="card">
     <h1 id="mainTitle">डेली वॉटर इनटेक कैलकुलेटर</h1>
     <p class="subtitle" id="subTitle">जानें कि आपके शरीर को रोज़ाना कितने लीटर पानी की जरूरत है</p>
 
     <div class="row">
       <div class="col">
-        <label id="lblWeight" for="weight">आपका वजन (किलो - kg):</label>
-        <input type="number" id="weight" placeholder="जैसे: 65" step="0.1">
+        <label id="lblWeight" for="weight">आपका वजन (किलो):</label>
+        <input type="number" id="weight" placeholder="65" step="0.1">
       </div>
       <div class="col">
         <label id="lblActivity" for="activity">रोज़ाना व्यायाम / मेहनत:</label>
         <select id="activity">
-          <option value="0">कम (बैठे रहने का काम)</option>
-          <option value="30">मध्यम (30 मिनट पैदल/योग)</option>
-          <option value="60">अधिक (1 घंटा जिम/कड़ी मेहनत)</option>
+          <option value="0" id="optAct0">कम (बैठे रहने का काम)</option>
+          <option value="30" id="optAct30">मध्यम (30 मिनट पैदल/योग)</option>
+          <option value="60" id="optAct60">अधिक (1 घंटा जिम/कड़ी मेहनत)</option>
         </select>
       </div>
     </div>
@@ -84,13 +70,13 @@
       <div class="col">
         <label id="lblWeather" for="weather">मौसम कैसा है?</label>
         <select id="weather">
-          <option value="normal">सामान्य मौसम (Normal)</option>
-          <option value="hot">ज्यादा गर्मी / पसीना (Hot Weather)</option>
+          <option value="normal" id="optWNormal">सामान्य मौसम</option>
+          <option value="hot" id="optWHot">ज्यादा गर्मी / पसीना</option>
         </select>
       </div>
     </div>
 
-    <button class="calc-btn" onclick="calculateWater()" id="btnCalc">पानी की मात्रा जांचें (Calculate)</button>
+    <button class="calc-btn" onclick="calculateWater()" id="btnCalc">पानी की मात्रा जांचें</button>
 
     <div id="resultBox" class="result-box">
       <div id="resHeader">आपको रोज़ाना इतना पानी पीना चाहिए:</div>
@@ -100,58 +86,36 @@
     </div>
   </div>
 
-  <!-- SEO Health Guide Article -->
-  <div class="card article" id="guide">
+  <div class="card article">
     <div id="guideHi">
       <h3>शरीर के लिए पर्याप्त पानी पीना क्यों जरूरी है?</h3>
-      <p>हमारे शरीर का लगभग 60% हिस्सा पानी से बना है। सही मात्रा में पानी पीने से पाचन तंत्र मजबूत रहता है, त्वचा में चमक आती है, शरीर के विषैले तत्व (Toxins) बाहर निकलते हैं और दिन भर ऊर्जा बनी रहती है।</p>
-
-      <h3>पानी की कमी (Dehydration) के मुख्य लक्षण</h3>
+      <p>सही मात्रा में पानी पीने से पाचन तंत्र मजबूत रहता है, त्वचा में चमक आती है, और दिन भर ऊर्जा बनी रहती है।</p>
+      <h3>पानी की कमी के मुख्य लक्षण</h3>
       <ul>
         <li>बार-बार मुंह सूखना और प्यास लगना।</li>
         <li>थकान, सुस्ती या सिरदर्द महसूस होना।</li>
         <li>पेशाब का रंग गहरा पीला होना।</li>
-        <li>कब्ज और एसिडिटी की समस्या होना।</li>
-      </ul>
-
-      <h3>सही तरीके से पानी पीने के 3 नियम</h3>
-      <ul>
-        <li><strong>सुबह उठकर 1–2 गिलास पानी पिएं:</strong> यह मेटाबॉलिज्म को सक्रिय करता है और पेट साफ रखता है।</li>
-        <li><strong>एक साथ बहुत सारा पानी न पिएं:</strong> दिन भर में थोड़े-थोड़े अंतराल पर घूंट-घूंट करके पानी पिएं।</li>
-        <li><strong>भोजन के तुरंत बाद ज्यादा पानी न पिएं:</strong> खाना खाने के 30 मिनट पहले या 30–40 मिनट बाद पानी पीना सबसे अच्छा होता है।</li>
       </ul>
     </div>
 
     <div id="guideEn" style="display:none;">
       <h3>Why is Drinking Enough Water Important?</h3>
-      <p>About 60% of the human body is made of water. Staying hydrated supports healthy digestion, boosts energy levels, flushes out toxins, and keeps your skin glowing.</p>
-
+      <p>Staying hydrated supports healthy digestion, boosts energy levels, flushes out toxins, and keeps your skin glowing.</p>
       <h3>Common Signs of Dehydration</h3>
       <ul>
         <li>Frequent dry mouth and thirst.</li>
         <li>Unexplained fatigue, dizziness, or headaches.</li>
         <li>Dark yellow urine color.</li>
-        <li>Constipation and acidity issues.</li>
-      </ul>
-
-      <h3>3 Healthy Habits for Drinking Water</h3>
-      <ul>
-        <li><strong>Start Your Morning with Water:</strong> Drink 1–2 glasses right after waking up to kickstart metabolism.</li>
-        <li><strong>Sip Throughout the Day:</strong> Drink water at regular intervals instead of gulping large amounts at once.</li>
-        <li><strong>Avoid Chugging Right After Meals:</strong> Drinking water 30 minutes before or after meals aids better digestion.</li>
       </ul>
     </div>
   </div>
 
   <div class="legal-box">
-    <p id="disclaimerText"><strong>अस्वीकरण (Medical Disclaimer):</strong> यह कैलकुलेटर सामान्य स्वास्थ्य शिक्षा के लिए है। यदि आपको किडनी या हृदय से जुड़ी कोई बीमारी है, तो पानी की मात्रा के लिए अपने डॉक्टर की सलाह जरूर लें।</p>
+    <p id="disclaimerText"><strong>अस्वीकरण:</strong> यह कैलकुलेटर सामान्य स्वास्थ्य शिक्षा के लिए है। किडनी या हृदय रोग होने पर डॉक्टर की सलाह जरूर लें।</p>
   </div>
-
 </div>
 
-<footer>
-  &copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | <a href="index.html" style="color:#ffc107; text-decoration:none;">होम पेज (BMI टूल) पर जाएं</a>
-</footer>
+<footer id="footerText">&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से</footer>
 
 <script>
 let currentLang = "hi";
@@ -161,21 +125,30 @@ function switchLanguage() {
   const isHi = currentLang === "hi";
   
   document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
-  document.getElementById("navBmi").textContent = isHi ? "BMI टूल" : "BMI Tool";
+  document.getElementById("navBmi").textContent = isHi ? "BMI कैलकुलेटर" : "BMI Calculator";
   document.getElementById("navWater").textContent = isHi ? "पानी कैलकुलेटर" : "Water Calculator";
-  document.getElementById("navGuide").textContent = isHi ? "हेल्थ गाइड" : "Health Guide";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी कैलकुलेटर" : "Calorie Calculator";
+  
   document.getElementById("mainTitle").textContent = isHi ? "डेली वॉटर इनटेक कैलकुलेटर" : "Daily Water Intake Calculator";
   document.getElementById("subTitle").textContent = isHi ? "जानें कि आपके शरीर को रोज़ाना कितने लीटर पानी की जरूरत है" : "Find out how many liters of water your body needs every day";
-  document.getElementById("lblWeight").textContent = isHi ? "आपका वजन (किलो - kg):" : "Your Weight (in kg):";
+  document.getElementById("lblWeight").textContent = isHi ? "आपका वजन (किलो):" : "Your Weight (in kg):";
   document.getElementById("lblActivity").textContent = isHi ? "रोज़ाना व्यायाम / मेहनत:" : "Daily Physical Activity:";
+  document.getElementById("optAct0").textContent = isHi ? "कम (बैठे रहने का काम)" : "Low (Desk / Sedentary Work)";
+  document.getElementById("optAct30").textContent = isHi ? "मध्यम (30 मिनट पैदल/योग)" : "Moderate (30 mins Walk / Yoga)";
+  document.getElementById("optAct60").textContent = isHi ? "अधिक (1 घंटा जिम/कड़ी मेहनत)" : "High (1 hr Gym / Heavy Work)";
   document.getElementById("lblWeather").textContent = isHi ? "मौसम कैसा है?" : "Weather Condition:";
-  document.getElementById("btnCalc").textContent = isHi ? "पानी की मात्रा जांचें (Calculate)" : "Calculate Water Intake";
+  document.getElementById("optWNormal").textContent = isHi ? "सामान्य मौसम" : "Normal Weather";
+  document.getElementById("optWHot").textContent = isHi ? "ज्यादा गर्मी / पसीना" : "Hot / Humid Weather";
+  document.getElementById("btnCalc").textContent = isHi ? "पानी की मात्रा जांचें" : "Calculate Water Intake";
   
   document.getElementById("guideHi").style.display = isHi ? "block" : "none";
   document.getElementById("guideEn").style.display = isHi ? "none" : "block";
   document.getElementById("disclaimerText").innerHTML = isHi 
-    ? "<strong>अस्वीकरण (Medical Disclaimer):</strong> यह कैलकुलेटर सामान्य स्वास्थ्य शिक्षा के लिए है। यदि आपको किडनी या हृदय से जुड़ी कोई बीमारी है, तो पानी की मात्रा के लिए अपने डॉक्टर की सलाह जरूर लें।"
-    : "<strong>Medical Disclaimer:</strong> This calculator is for general health education only. If you have kidney or heart conditions, please consult your doctor regarding daily fluid limits.";
+    ? "<strong>अस्वीकरण:</strong> यह कैलकुलेटर सामान्य स्वास्थ्य शिक्षा के लिए है। किडनी या हृदय रोग होने पर डॉक्टर की सलाह जरूर लें।"
+    : "<strong>Medical Disclaimer:</strong> This calculator is for general health education only. Consult a doctor if you have kidney or heart conditions.";
+  document.getElementById("footerText").innerHTML = isHi 
+    ? "&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से" 
+    : "&copy; 2026 FitCheckHindi | All Rights Reserved | For Health Education Only";
   document.getElementById("resultBox").style.display = "none";
 }
 
@@ -200,7 +173,7 @@ function calculateWater() {
 
   document.getElementById("resHeader").textContent = isHi ? "आपको रोज़ाना इतना पानी पीना चाहिए:" : "Your Recommended Daily Water Intake:";
   document.getElementById("waterLiters").textContent = isHi ? `${liters} लीटर` : `${liters} Liters`;
-  document.getElementById("waterGlasses").textContent = isHi ? `(लगभग ${glasses} गिलास पानी - 250ml प्रति गिलास)` : `(Approx. ${glasses} glasses of 250ml each)`;
+  document.getElementById("waterGlasses").textContent = isHi ? `(लगभग ${glasses} गिलास पानी)` : `(Approx. ${glasses} glasses of 250ml each)`;
   document.getElementById("waterAdvice").textContent = isHi 
     ? "टिप: अपने साथ पानी की बोतल रखें और हर 1–2 घंटे में थोड़ा-थोड़ा पानी पिएं।" 
     : "Tip: Keep a water bottle handy and take small sips every 1–2 hours.";
@@ -208,6 +181,5 @@ function calculateWater() {
   document.getElementById("resultBox").style.display = "block";
 }
 </script>
-
 </body>
 </html>
