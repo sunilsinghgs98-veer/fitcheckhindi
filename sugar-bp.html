@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitCheckHindi - Blood Sugar और Blood Pressure (BP) Level Checker (Hindi & English)। WHO और AHA मानकों के अनुसार अपनी रीडिंग जांचें।">
+  <title>FitCheckHindi - Blood Sugar & BP Checker (Hindi & English)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
+    body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+    header { background: #0d6efd; color: white; padding: 15px 12px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    header h2 { font-size: 22px; }
+    .lang-btn { background: #ffc107; color: #000; border: none; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; margin-top: 8px; }
+    nav { margin-top: 12px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    nav a { color: #e0ecff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 5px 9px; border-radius: 6px; background: rgba(0,0,0,0.12); }
+    nav a:hover, nav a.active { color: #fff; background: rgba(255,255,255,0.28); }
+    .wrapper { max-width: 750px; margin: 20px auto; padding: 0 15px; }
+    .card { background: #ffffff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 25px; }
+    h1 { text-align: center; color: #dc3545; font-size: 23px; margin-bottom: 5px; }
+    .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 20px; }
+    .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+    .col { flex: 1; min-width: 140px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 13.5px; color: #333; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
+    button.calc-btn { width: 100%; padding: 14px; background-color: #dc3545; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+    .result-box { margin-top: 18px; padding: 16px; border-radius: 10px; display: none; text-align: center; }
+    .res-title { font-size: 19px; font-weight: bold; margin-bottom: 6px; }
+    .article h3 { color: #dc3545; margin: 18px 0 8px; font-size: 19px; }
+    .article p, .article ul { margin-bottom: 12px; font-size: 15px; color: #444; }
+    .article ul { margin-left: 20px; }
+    .legal-box { background: #fff; padding: 20px; border-radius: 12px; margin-bottom: 20px; font-size: 13.5px; color: #555; }
+    footer { background: #212529; color: #adb5bd; text-align: center; padding: 20px 15px; font-size: 13px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h2>FitCheckHindi</h2>
+  <button class="lang-btn" onclick="switchLanguage()" id="langToggle">Switch to English</button>
+  <nav>
+    <a href="index.html" id="navBmi">BMI टूल</a>
+    <a href="water.html" id="navWater">पानी टूल</a>
+    <a href="calorie.html" id="navCal">कैलोरी टूल</a>
+    <a href="pregnancy.html" id="navPreg">प्रेग्नेंसी डेट</a>
+    <a href="sugar-bp.html" class="active" id="navSugar">शुगर और BP</a>
+    <a href="ovulation.html" id="navOvu">ओव्यूलेशन टूल</a>
+  </nav>
+</header>
+
+<div class="wrapper">
+
+  <!-- 1. Blood Pressure Checker -->
+  <div class="card">
+    <h1 id="bpTitle">ब्लड प्रेशर (BP) लेवल चेकर</h1>
+    <p class="subtitle" id="bpSub">ACC/AHA मेडिकल गाइडलाइन के अनुसार अपनी BP रीडिंग जांचें</p>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblSys" for="sys">ऊपर वाला BP (Systolic - mmHg):</label>
+        <input type="number" id="sys" placeholder="जैसे: 118" min="50" max="260">
+      </div>
+      <div class="col">
+        <label id="lblDia" for="dia">नीचे वाला BP (Diastolic - mmHg):</label>
+        <input type="number" id="dia" placeholder="जैसे: 78" min="30" max="160">
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="checkBP()" id="btnBp">BP रीडिंग जांचें</button>
+    <div id="bpResult" class="result-box">
+      <div class="res-title" id="bpStatus"></div>
+      <div style="font-size:14px;" id="bpAdvice"></div>
+    </div>
+  </div>
+
+  <!-- 2. Blood Sugar Checker -->
+  <div class="card">
+    <h1 style="color:#0d6efd;" id="sugarTitle">ब्लड शुगर (Diabetes) लेवल चेकर</h1>
+    <p class="subtitle" id="sugarSub">ADA और WHO मानकों के अनुसार अपनी शुगर रिपोर्ट समझें</p>
+
+    <div class="row">
+      <div class="col">
+        <label id="lblTestType" for="testType">जांच का प्रकार (Test Type):</label>
+        <select id="testType">
+          <option value="fasting" id="optFast">खाली पेट (Fasting - 8 घंटे बिना खाए)</option>
+          <option value="pp" id="optPp">खाना खाने के 2 घंटे बाद (Post-Meal / PP)</option>
+        </select>
+      </div>
+      <div class="col">
+        <label id="lblSugarVal" for="sugarVal">शुगर रीडिंग (mg/dL):</label>
+        <input type="number" id="sugarVal" placeholder="जैसे: 95" min="20" max="600">
+      </div>
+    </div>
+
+    <button class="calc-btn" style="background-color:#0d6efd;" onclick="checkSugar()" id="btnSugar">शुगर लेवल जांचें</button>
+    <div id="sugarResult" class="result-box">
+      <div class="res-title" id="sugarStatus"></div>
+      <div style="font-size:14px;" id="sugarAdvice"></div>
+    </div>
+  </div>
+
+  <div class="card article">
+    <div id="guideHi">
+      <h3>सामान्य BP और शुगर चार्ट (Adults के लिए)</h3>
+      <ul>
+        <li><strong>सामान्य ब्लड प्रेशर:</strong> 120/80 mmHg से कम।</li>
+        <li><strong>हाई ब्लड प्रेशर (Hypertension):</strong> लगातार 130/80 mmHg या उससे अधिक रहना।</li>
+        <li><strong>सामान्य खाली पेट शुगर (Fasting):</strong> 70 से 99 mg/dL के बीच।</li>
+        <li><strong>प्री-डायबिटीज (Fasting):</strong> 100 से 125 mg/dL (यह चेतावनी स्तर है)।</li>
+        <li><strong>डायबिटीज (Fasting):</strong> 126 mg/dL या उससे अधिक।</li>
+      </ul>
+    </div>
+    <div id="guideEn" style="display:none;">
+      <h3>Standard BP & Blood Sugar Chart (For Adults)</h3>
+      <ul>
+        <li><strong>Normal Blood Pressure:</strong> Below 120/80 mmHg.</li>
+        <li><strong>High Blood Pressure:</strong> Consistently 130/80 mmHg or higher.</li>
+        <li><strong>Normal Fasting Sugar:</strong> 70 to 99 mg/dL.</li>
+        <li><strong>Prediabetes (Fasting):</strong> 100 to 125 mg/dL.</li>
+        <li><strong>Diabetes Range (Fasting):</strong> 126 mg/dL or higher.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="legal-box">
+    <p id="disclaimerText"><strong>आपातकालीन चेतावनी और अस्वीकरण:</strong> यह टूल केवल शैक्षिक जानकारी के लिए है। यदि आपका BP 180/120 mmHg से ऊपर है या शुगर बहुत कम (70 से नीचे) या बहुत अधिक है, तो तुरंत नजदीकी अस्पताल या डॉक्टर से संपर्क करें।</p>
+  </div>
+</div>
+
+<footer id="footerText">&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से</footer>
+
+<script>
+let currentLang = "hi";
+
+function switchLanguage() {
+  currentLang = currentLang === "hi" ? "en" : "hi";
+  const isHi = currentLang === "hi";
+  document.getElementById("langToggle").textContent = isHi ? "Switch to English" : "हिंदी में देखें";
+  document.getElementById("navBmi").textContent = isHi ? "BMI टूल" : "BMI Tool";
+  document.getElementById("navWater").textContent = isHi ? "पानी टूल" : "Water Tool";
+  document.getElementById("navCal").textContent = isHi ? "कैलोरी टूल" : "Calorie Tool";
+  document.getElementById("navPreg").textContent = isHi ? "प्रेग्नेंसी डेट" : "Due Date";
+  document.getElementById("navSugar").textContent = isHi ? "शुगर और BP" : "Sugar & BP";
+  document.getElementById("navOvu").textContent = isHi ? "ओव्यूलेशन टूल" : "Ovulation";
+
+  document.getElementById("bpTitle").textContent = isHi ? "ब्लड प्रेशर (BP) लेवल चेकर" : "Blood Pressure (BP) Level Checker";
+  document.getElementById("bpSub").textContent = isHi ? "ACC/AHA मेडिकल गाइडलाइन के अनुसार अपनी BP रीडिंग जांचें" : "Check your BP reading based on ACC/AHA clinical guidelines";
+  document.getElementById("lblSys").textContent = isHi ? "ऊपर वाला BP (Systolic - mmHg):" : "Systolic BP (Upper - mmHg):";
+  document.getElementById("lblDia").textContent = isHi ? "नीचे वाला BP (Diastolic - mmHg):" : "Diastolic BP (Lower - mmHg):";
+  document.getElementById("btnBp").textContent = isHi ? "BP रीडिंग जांचें" : "Check BP Reading";
+
+  document.getElementById("sugarTitle").textContent = isHi ? "ब्लड शुगर (Diabetes) लेवल चेकर" : "Blood Sugar (Glucose) Level Checker";
+  document.getElementById("sugarSub").textContent = isHi ? "ADA और WHO मानकों के अनुसार अपनी शुगर रिपोर्ट समझें" : "Understand your blood glucose reading based on ADA & WHO standards";
+  document.getElementById("lblTestType").textContent = isHi ? "जांच का प्रकार (Test Type):" : "Test Type:";
+  document.getElementById("optFast").textContent = isHi ? "खाली पेट (Fasting - 8 घंटे बिना खाए)" : "Fasting (8+ hours without food)";
+  document.getElementById("optPp").textContent = isHi ? "खाना खाने के 2 घंटे बाद (Post-Meal / PP)" : "Post-Meal (2 hours after eating)";
+  document.getElementById("lblSugarVal").textContent = isHi ? "शुगर रीडिंग (mg/dL):" : "Blood Sugar Reading (mg/dL):";
+  document.getElementById("btnSugar").textContent = isHi ? "शुगर लेवल जांचें" : "Check Sugar Level";
+
+  document.getElementById("guideHi").style.display = isHi ? "block" : "none";
+  document.getElementById("guideEn").style.display = isHi ? "none" : "block";
+  document.getElementById("disclaimerText").innerHTML = isHi 
+    ? "<strong>आपातकालीन चेतावनी और अस्वीकरण:</strong> यह टूल केवल शैक्षिक जानकारी के लिए है। यदि आपका BP 180/120 mmHg से ऊपर है या शुगर बहुत कम (70 से नीचे) या बहुत अधिक है, तो तुरंत नजदीकी अस्पताल या डॉक्टर से संपर्क करें।"
+    : "<strong>Emergency Warning & Disclaimer:</strong> This tool is for educational purposes only. If your BP exceeds 180/120 mmHg or blood sugar is dangerously low (<70) or high, seek immediate medical care.";
+  document.getElementById("footerText").innerHTML = isHi 
+    ? "&copy; 2026 FitCheckHindi | सभी अधिकार सुरक्षित | केवल स्वास्थ्य शिक्षा के उद्देश्य से" 
+    : "&copy; 2026 FitCheckHindi | All Rights Reserved | For Health Education Only";
+  document.getElementById("bpResult").style.display = "none";
+  document.getElementById("sugarResult").style.display = "none";
+}
+
+function checkBP() {
+  const isHi = currentLang === "hi";
+  const sys = parseInt(document.getElementById("sys").value);
+  const dia = parseInt(document.getElementById("dia").value);
+  const box = document.getElementById("bpResult");
+  const status = document.getElementById("bpStatus");
+  const advice = document.getElementById("bpAdvice");
+
+  if (!sys || !dia || sys < 50 || dia < 30) {
+    alert(isHi ? "कृपया सही BP रीडिंग दर्ज करें!" : "Please enter valid BP readings!");
+    return;
+  }
+
+  box.style.display = "block";
+  if (sys > 180 || dia > 120) {
+    box.style.backgroundColor = "#f8d7da"; box.style.color = "#721c24";
+    status.textContent = isHi ? "गंभीर उच्च रक्तचाप (Hypertensive Crisis)" : "Hypertensive Crisis (Seek Care)";
+    advice.textContent = isHi ? "यह रीडिंग बहुत अधिक है। बिना देरी किए तुरंत डॉक्टर या अस्पताल से संपर्क करें।" : "This reading is critically high. Seek immediate medical attention.";
+  } else if (sys < 90 || dia < 60) {
+    box.style.backgroundColor = "#cff4fc"; box.style.color = "#055160";
+    status.textContent = isHi ? "लो ब्लड प्रेशर (Low BP / Hypotension)" : "Low Blood Pressure (Hypotension)";
+    advice.textContent = isHi ? "आपका BP सामान्य से कम है। पानी/तरल पदार्थ पिएं और चक्कर आने पर डॉक्टर को दिखाएं।" : "Your BP is lower than normal. Stay hydrated and consult a doctor if you feel dizzy.";
+  } else if (sys < 120 && dia < 80) {
+    box.style.backgroundColor = "#d4edda"; box.style.color = "#155724";
+    status.textContent = isHi ? "बिल्कुल सामान्य BP (Normal)" : "Normal Blood Pressure";
+    advice.textContent = isHi ? "बधाई हो! आपका ब्लड प्रेशर आदर्श स्तर पर है। स्वस्थ दिनचर्या बनाए रखें।" : "Great! Your blood pressure is within the healthy normal range.";
+  } else if (sys >= 120 && sys <= 129 && dia < 80) {
+    box.style.backgroundColor = "#fff3cd"; box.style.color = "#856404";
+    status.textContent = isHi ? "हल्का बढ़ा हुआ BP (Elevated)" : "Elevated Blood Pressure";
+    advice.textContent = isHi ? "नमक कम खाएं, रोज़ पैदल चलें और तनाव कम रखने की कोशिश करें।" : "Reduce sodium intake, walk daily, and manage stress to prevent high BP.";
+  } else {
+    box.style.backgroundColor = "#ffe5d0"; box.style.color = "#8a3c00";
+    status.textContent = isHi ? "हाई ब्लड प्रेशर (High BP / Hypertension)" : "High Blood Pressure (Hypertension)";
+    advice.textContent = isHi ? "आपका BP बढ़ा हुआ है। नियमित जांच करें और दवा या परहेज के लिए डॉक्टर से मिलें।" : "Your BP is high. Monitor it regularly and consult a doctor for guidance.";
+  }
+}
+
+function checkSugar() {
+  const isHi = currentLang === "hi";
+  const type = document.getElementById("testType").value;
+  const val = parseFloat(document.getElementById("sugarVal").value);
+  const box = document.getElementById("sugarResult");
+  const status = document.getElementById("sugarStatus");
+  const advice = document.getElementById("sugarAdvice");
+
+  if (!val || val < 20) {
+    alert(isHi ? "कृपया सही शुगर रीडिंग दर्ज करें!" : "Please enter a valid blood sugar reading!");
+    return;
+  }
+
+  box.style.display = "block";
+  if (val < 70) {
+    box.style.backgroundColor = "#f8d7da"; box.style.color = "#721c24";
+    status.textContent = isHi ? "लो ब्लड शुगर (Hypoglycemia)" : "Low Blood Sugar (Hypoglycemia)";
+    advice.textContent = isHi ? "शुगर 70 mg/dL से कम होना खतरनाक हो सकता है। तुरंत कुछ मीठा/ग्लूकोज लें और डॉक्टर से संपर्क करें।" : "Blood sugar below 70 mg/dL requires immediate attention. Take fast-acting carbs/glucose and consult a doctor.";
+  } else if (type === "fasting") {
+    if (val <= 99) {
+      box.style.backgroundColor = "#d4edda"; box.style.color = "#155724";
+      status.textContent = isHi ? "सामान्य खाली पेट शुगर (Normal)" : "Normal Fasting Blood Sugar";
+      advice.textContent = isHi ? "आपका खाली पेट शुगर स्तर बिल्कुल सामान्य है।" : "Your fasting blood glucose level is completely normal.";
+    } else if (val <= 125) {
+      box.style.backgroundColor = "#fff3cd"; box.style.color = "#856404";
+      status.textContent = isHi ? "प्री-डायबिटीज रेंज (Prediabetes)" : "Prediabetes Range";
+      advice.textContent = isHi ? "यह बॉर्डरलाइन है। चीनी, मैदा कम करें और रोज़ 30–40 मिनट व्यायाम करें।" : "This is borderline. Limit refined sugar and exercise 30–40 minutes daily.";
+    } else {
+      box.style.backgroundColor = "#ffe5d0"; box.style.color = "#8a3c00";
+      status.textContent = isHi ? "उच्च शुगर स्तर (Diabetes Range)" : "High Blood Sugar (Diabetes Range)";
+      advice.textContent = isHi ? "यह रीडिंग डायबिटीज की श्रेणी में आती है। सटीक जांच (HbA1c) और इलाज के लिए डॉक्टर से मिलें।" : "This falls in the diabetes range. Please consult a doctor for HbA1c testing and proper care.";
+    }
+  } else {
+    if (val < 140) {
+      box.style.backgroundColor = "#d4edda"; box.style.color = "#155724";
+      status.textContent = isHi ? "सामान्य पोस्ट-मील शुगर (Normal)" : "Normal Post-Meal Blood Sugar";
+      advice.textContent = isHi ? "खाना खाने के 2 घंटे बाद आपका शुगर स्तर सामान्य है।" : "Your 2-hour post-meal blood sugar is within the normal range.";
+    } else if (val <= 199) {
+      box.style.backgroundColor = "#fff3cd"; box.style.color = "#856404";
+      status.textContent = isHi ? "प्री-डायबिटीज रेंज (Prediabetes)" : "Prediabetes Range";
+      advice.textContent = isHi ? "भोजन के बाद शुगर हल्की बढ़ी हुई है। खानपान में फाइबर बढ़ाएं और डॉक्टर से सलाह लें।" : "Slightly elevated post-meal glucose. Increase dietary fiber and consult a doctor.";
+    } else {
+      box.style.backgroundColor = "#ffe5d0"; box.style.color = "#8a3c00";
+      status.textContent = isHi ? "उच्च शुगर स्तर (Diabetes Range)" : "High Blood Sugar (Diabetes Range)";
+      advice.textContent = isHi ? "खाना खाने के बाद शुगर काफी अधिक है। कृपया डॉक्टर से परामर्श करें।" : "Post-meal blood sugar is significantly high. Please consult a doctor.";
+    }
+  }
+}
+</script>
+</body>
+</html>
